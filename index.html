@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Junyu Zhong — Graphics &amp; Simulation</title>
+    <meta
+      name="description"
+      content="Junyu Zhong’s portfolio of cloth simulation, contact mechanics and robotic manipulation. Explore Progressive Dynamics, NeDO + IPC, LOD Binding, Shirt527 and five interactive mechanical studies."
+    />
+    <link rel="canonical" href="https://happy1041.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="mark.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Junyu Zhong — a cobalt cloth surface in motion" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://happy1041.github.io/?lang=zh" />
+    <link rel="alternate" hreflang="en" href="https://happy1041.github.io/?lang=en" />
+    <meta name="theme-color" content="#f7f8f8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Junyu Zhong — Graphics &amp; Simulation" />
+    <meta
+      property="og:description"
+      content="From a single snap fastener to two robot arms folding a shirt. Simulation studies and interactive objects."
+    />
+    <meta property="og:image" content="https://happy1041.github.io/media/social.jpg" />
+    <meta property="og:url" content="https://happy1041.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/mono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/site.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Junyu Zhong",
+        "url": "https://happy1041.github.io/",
+        "sameAs": ["https://github.com/happy1041"],
+        "knowsAbout": ["Computer graphics", "Cloth simulation", "Robotic manipulation"]
+      }
+    </script>
+    <noscript
+      ><style>
+        .figurebar,
+        .views,
+        #locale,
+        #burger,
+        #cloth {
+          display: none;
+        }
+        #collection + noscript {
+          display: block;
+        }
+        #projects a,
+        #objects a {
+          color: #5074ff;
+          text-decoration: underline;
+        }
+      </style></noscript
+    >
+  </head>
+  <body id="top">
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="rise" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></symbol>
+      <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7" /></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="prev" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+      <symbol id="lang" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <ellipse cx="12" cy="12" rx="4.3" ry="9.5" />
+        <path d="M2.5 12h19" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20" /></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.2" d="M8 5v14M16 5v14" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path d="M6 4v16l14-8Z" fill="currentColor" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="scan" viewBox="0 0 24 24">
+        <path d="M2 8 12 3l10 5-10 5Z" fill="currentColor" stroke="none" />
+        <path d="m2 12 10 5 10-5M2 16l10 5 10-5" />
+      </symbol>
+      <symbol id="wire" viewBox="0 0 24 24">
+        <path d="m2 12 6-10 14 9-6 11zM5 7l14 9.5M9 17l6-10.5M2 12l20-1M8 2l8 20" />
+      </symbol>
+      <symbol id="points" viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-width="3"
+          d="M4 4h.01M12 4h.01M20 4h.01M4 12h.01M12 12h.01M20 12h.01M4 20h.01M12 20h.01M20 20h.01"
+        />
+      </symbol>
+      <symbol id="grid" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z" />
+      </symbol>
+      <symbol id="list" viewBox="0 0 24 24"><path stroke-width="2" d="M3 5h18M3 12h18M3 19h18" /></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24">
+        <path
+          d="M7.5 6.5C4 7.5 2 9.5 2 12c0 3.5 4.5 6 10 6s10-2.5 10-6c0-2.5-2.1-4.6-6-5.6M5 3.7l3.7 2.5-2.6 3.6"
+        />
+        <path d="m9 14 .5-4.4 3.6 2.3z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="hand" viewBox="0 0 24 24">
+        <path
+          d="M6 13V5.8a1.5 1.5 0 0 1 3 0V11 3.7a1.5 1.5 0 0 1 3 0V11 4.7a1.5 1.5 0 0 1 3 0V11 6.7a1.5 1.5 0 0 1 3 0V15c0 2.7-1.2 5-3.2 6.5H8l-5.8-8.1c-1.1-1.9 1-3 2.1-2L6 13Z"
+        />
+      </symbol>
+      <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M12 .7C5.64.7.5 5.88.5 12.26c0 5.1 3.3 9.44 7.87 10.97.58.11.79-.25.79-.56l-.02-2.15c-3.2.7-3.88-1.37-3.88-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.07-.7.07-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.95.11-.75.4-1.26.73-1.55-2.55-.29-5.24-1.29-5.24-5.72 0-1.27.45-2.3 1.18-3.11-.12-.29-.51-1.47.12-3.06 0 0 .97-.31 3.16 1.19a10.9 10.9 0 0 1 5.76 0c2.19-1.5 3.16-1.19 3.16-1.19.63 1.59.24 2.77.12 3.06a4.53 4.53 0 0 1 1.18 3.11c0 4.44-2.7 5.42-5.26 5.71.42.36.78 1.06.78 2.14l-.01 3.18c0 .31.21.68.8.56a11.58 11.58 0 0 0 7.84-10.97C23.5 5.88 18.35.7 12 .7Z"
+        />
+      </symbol>
+    </svg>
+    <a href="#work" class="skip" data-zh="跳到项目">Skip to work</a>
+    <header class="wrap">
+      <a class="brand" href="#top" aria-label="Junyu Zhong"
+        ><img src="mark.svg" alt="" width="50" height="42" /><span>Junyu Zhong</span></a
+      >
+      <nav id="nav" aria-label="Main">
+        <a href="#work" data-zh="研究项目">Work</a><a href="#objects" data-zh="资产库">Objects</a
+        ><a href="#about" data-zh="关于我">About</a>
+      </nav>
+      <div class="tools">
+        <button id="locale" aria-label="Switch to Chinese">
+          <svg><use href="#lang" /></svg><span>中文</span>
+        </button>
+        <a
+          class="github"
+          aria-label="GitHub"
+          href="https://github.com/happy1041"
+          target="_blank"
+          rel="noopener"
+          ><svg><use href="#github" /></svg>GitHub <svg class="arr"><use href="#rise" /></svg
+        ></a>
+        <button id="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+          <i></i><i></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero wrap" aria-labelledby="name">
+        <div class="intro">
+          <div class="eyebrow">
+            <span class="signal"></span
+            ><span data-zh="计算机图形学  /  机器人学">Computer graphics &nbsp;/&nbsp; Robotics</span>
+          </div>
+          <h1 id="name">Junyu<br />Zhong<span class="period">.</span></h1>
+          <p data-zh="我研究布料仿真与机器人操作，从一枚按扣的开合，到双臂协作折叠一件衣服。">
+            I simulate how fabric folds, fastens, and moves in the hands of robots.
+          </p>
+          <a class="solid" href="#work"
+            ><span data-zh="浏览项目">Explore work</span><svg><use href="#down" /></svg
+          ></a>
+        </div>
+        <figure class="hero-figure" id="lab">
+          <div class="field">
+            <i class="cross tl"></i><i class="cross tr"></i><i class="cross bl"></i><i class="cross br"></i>
+            <div class="floor"></div>
+            <img
+              id="still"
+              src="media/cloth.webp"
+              width="1500"
+              height="1125"
+              alt="Folded cobalt-blue cloth"
+              fetchpriority="high"
+            />
+            <canvas
+              id="cloth"
+              width="900"
+              height="675"
+              tabindex="0"
+              aria-label="Interactive cloth. Drag or use arrow keys to turn. Space pauses, R resets."
+            ></canvas>
+          </div>
+          <figcaption class="figurebar">
+            <span class="hint"
+              ><svg><use href="#hand" /></svg><span data-zh="拖动旋转">Drag to rotate</span></span
+            >
+            <div class="controls">
+              <div class="modes">
+                <button aria-pressed="true" data-mode="0">
+                  <svg><use href="#scan" /></svg><span data-zh="表面">Surface</span>
+                </button>
+                <button aria-pressed="false" data-mode="1">
+                  <svg><use href="#wire" /></svg><span data-zh="网格">Mesh</span>
+                </button>
+                <button aria-pressed="false" data-mode="2">
+                  <svg><use href="#points" /></svg><span data-zh="点云">Points</span>
+                </button>
+              </div>
+              <button class="round" id="playpause" aria-label="Pause">
+                <svg><use href="#pause" /></svg>
+              </button>
+              <button class="round" id="reset" aria-label="Reset">
+                <svg><use href="#reset-icon" /></svg>
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="work wrap" id="work">
+        <div class="section-head">
+          <h2><span data-zh="研究项目">Selected work</span><sup>04</sup></h2>
+          <div class="views">
+            <button data-view="grid" aria-label="Grid view" aria-pressed="true">
+              <svg><use href="#grid" /></svg></button
+            ><button data-view="list" aria-label="List view" aria-pressed="false">
+              <svg><use href="#list" /></svg>
+            </button>
+          </div>
+        </div>
+        <div id="projects" class="projects">
+          <a href="media/pd.mp4">Progressive Dynamics</a><a href="media/nedo.mp4">NeDO + IPC</a
+          ><a href="https://github.com/happy1041/Binding-of-Mesh">LOD Binding</a
+          ><a href="https://github.com/happy1041/genesis-ipc-shirt-demo">Shirt527</a>
+        </div>
+      </section>
+      <section id="objects">
+        <div class="wrap">
+          <div class="section-head">
+            <h2><span data-zh="交互资产库">Object library</span><sup>05</sup></h2>
+            <p data-zh="选取模型，拖动查看 360° 视角">Select an object to turn it through 360°</p>
+          </div>
+          <div id="collection"></div>
+          <noscript
+            ><a href="media/zipper.webp">Zipper</a> · <a href="media/velcro.webp">Hook &amp; loop</a> ·
+            <a href="media/snap.webp">Snap</a> · <a href="media/box.webp">Snap-fit container</a> ·
+            <a href="media/screw.webp">Screw</a></noscript
+          >
+        </div>
+      </section>
+      <section id="about" class="wrap">
+        <div>
+          <span class="eyebrow"><span class="signal"></span><span data-zh="关于我">About</span></span>
+        </div>
+        <div class="story">
+          <h2 data-zh="我是 Junyu Zhong，关注计算机图形学、物理仿真与机器人操作。">
+            I’m Junyu Zhong. I work at the intersection of computer graphics, physics simulation and robotics.
+          </h2>
+          <p
+            data-zh="我喜欢把日常动作拆成可以验证的问题。一只夹爪能抓住几层布？低模的运动能否保留高模上的褶皱？我通过构建仿真、对照轨迹和可视化接触，研究这些问题。"
+          >
+            How many layers of fabric can a gripper hold? Which folds survive when motion moves from a coarse
+            mesh to a detailed garment? I build simulations and compare trajectories to answer questions like
+            these.
+          </p>
+          <a class="solid" href="https://github.com/happy1041" target="_blank" rel="noopener"
+            ><svg><use href="#github" /></svg>happy1041 <svg><use href="#rise" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Junyu Zhong</span
+      ><a href="#top"
+        ><span data-zh="返回顶部">Back to top</span> <svg><use href="#up" /></svg
+      ></a>
+    </footer>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="dialog-head">
+        <div class="progression">
+          <button class="round" id="previous" aria-label="Previous">
+            <svg><use href="#prev" /></svg></button
+          ><button class="round" id="following" aria-label="Next">
+            <svg><use href="#next" /></svg>
+          </button>
+        </div>
+        <span id="counter"></span>
+        <button class="round" id="exit" aria-label="Close" autofocus>
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="sheet"></div>
+    </dialog>
+  </body>
+</html>
