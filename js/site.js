@@ -379,7 +379,7 @@ function orbit(el, item) {
 }
 
 const coatMedia = /^(winter-|motion-reel|pendulum[.]|ziptrack[.]|hanger[.]|(?:chest|collar|side|pocket)-detail[.])/;
-const media = (file) => 'media/' + file + (file.endsWith('.mp4') ? '?v=7' : coatMedia.test(file) ? '?v=6' : /^(box|velcro)[.-]/.test(file) ? '?v=2' : '');
+const media = (file) => 'media/' + file + (file.endsWith('.mp4') ? '?v=8' : coatMedia.test(file) ? '?v=6' : /^(box|velcro)[.-]/.test(file) ? '?v=2' : '');
 const ui = { tr, read, number, icon, media, reduced };
 const chapters = [
   [0, 'First fold', '首折'],
