@@ -57,6 +57,34 @@ export const work = [
     links: [['NeDO by Zhou et al.', 'NeDO 原项目 · Zhou 等', 'https://zhoujingyu.com/nedo/']],
   },
   {
+    id: 'lod',
+    title: 'LOD Binding',
+    subtitle: ['From cloth simulation to quilted outerwear', '从布料仿真到绗缝外套'],
+    category: ['Geometry processing  /  Motion transfer', '几何处理  /  运动传递'],
+    caption: [
+      'Drag across the jacket to compare the driver with the quilted surface at the same instant. The 181 samples span six seconds.',
+      '拖动分界线，对照同一时刻的低模和绗缝高模。6 秒内共采样 181 帧。',
+    ],
+    lead: [
+      'Can a light mesh carry a quilted jacket, down to the teeth of the zipper?',
+      '只模拟一层轻量网格，能让整件外套的绗缝和拉链齿跟着摆动吗？',
+    ],
+    text: [
+      'I rebuilt the shell from cross-sections of a winter coat. I fixed four points at each shoulder and released it from 60°. A surface binding transfers the motion from the shell to the quilting, cuffs, pockets and zipper.',
+      '我从冬装模型提取截面，重建了单层布壳。每个肩部固定 4 个顶点，从 60° 静止释放。通过表面绑定，把布壳的运动传递到绗缝、袖口、口袋和拉链齿。',
+    ],
+    stats: [
+      ['8,022', 'Driver vertices', '低模顶点'],
+      ['161,510', 'Detail vertices', '高模顶点'],
+      ['20.1×', 'Vertex ratio', '顶点数之比'],
+    ],
+    note: [
+      'The loft comes from the detailed surface. Only the low mesh participates in the dynamics. The two clamps mark fixed regions. Neither the clamps nor the down filling have a separate physical model.',
+      '蓬松轮廓来自高模几何。动力学只计算低模。画面里的肩夹标出固定区域，夹具和羽绒填充物没有单独参与求解。',
+    ],
+    links: [['Binding code', '绑定代码', 'https://github.com/happy1041/Binding-of-Mesh/tree/main/scripts']],
+  },
+  {
     id: 'shirt',
     title: 'Shirt527',
     subtitle: ['Dual-arm robotic folding', '双臂机器人叠衣'],

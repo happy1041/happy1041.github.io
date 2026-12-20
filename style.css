@@ -1833,26 +1833,15 @@ dialog::backdrop {
   object-fit: contain;
   background: #354054;
 }
-.mode-tabs :is([data-view-id='swing'], [data-view-id='gust']) img {
-  object-fit: contain;
-  background: black;
-}
 .player:is(
-    [data-clip='puma'],
-    [data-clip='lilac'],
     [data-clip='transfer'],
     [data-clip='fold-test'],
     [data-clip='bunny-test'],
     [data-clip='twin-test'],
-    [data-clip='four-levels'],
-    [data-clip='swing'],
-    [data-clip='gust']
+    [data-clip='four-levels']
   )
   video {
   aspect-ratio: 16/9;
-}
-.player[data-clip='voran20'] video {
-  aspect-ratio: 1632/1032;
 }
 .player[data-clip='zipper'] video {
   aspect-ratio: 1280/864;
@@ -2424,7 +2413,7 @@ dialog.reel {
 .inspect-mode .comparison.parallel {
   width: min(100%, max(680px, calc((97dvh - 230px) * 3)));
 }
-.inspect-mode .comparison.parallel[data-clip='lod'] {
+.inspect-mode .comparison.parallel.garment {
   width: min(100%, max(540px, calc((97dvh - 230px) * 2)));
 }
 .inspect-mode .slices button {
@@ -2507,4 +2496,154 @@ dialog.reel {
   .material-controls .slices button {
     padding: 7px 10px;
   }
+}
+
+/* The hem trace is synchronized to saved simulation poses. */
+.hem-trace {
+  padding: 16px 18px 12px;
+  margin-top: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.hem-header,
+.hem-trace .time-marks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hem-header strong {
+  font-size: 16px;
+  font-weight: 535;
+  letter-spacing: -0.02em;
+}
+.hem-header output {
+  color: var(--blue);
+  font: 13px var(--mono);
+  white-space: pre;
+}
+.hem-drawing {
+  position: relative;
+  height: clamp(75px, 11vh, 130px);
+  margin: 12px 6px 7px;
+}
+.hem-drawing svg,
+.hem-drawing input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.hem-drawing input {
+  appearance: none;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.hem-drawing input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+}
+.hem-drawing input::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  border: 0;
+}
+.hem-drawing:has(input:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.hem-drawing button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.hem-drawing button:before {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--blue);
+}
+.hem-drawing button:hover:before {
+  background: var(--blue);
+  transform: scale(1.28);
+}
+.time-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  pointer-events: none;
+  background: #18213773;
+}
+.time-line i {
+  display: block;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px white;
+  border-radius: 100%;
+}
+.hem-trace .time-marks {
+  font: 11px/1.4 var(--mono);
+  color: #606674;
+  padding: 0;
+  border: none;
+}
+.credit {
+  color: #555b65;
+  line-height: 1.6;
+  text-wrap: pretty;
+  font-size: 13px;
+  margin-top: 20px;
+}
+.credit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.credit a:hover {
+  color: var(--blue);
+}
+.reel .credit {
+  margin: 0;
+  padding: 0 var(--inner) 14px;
+  font-size: 12px;
+  color: #c4c9d7;
+}
+.reel .credit a:hover {
+  color: white;
+}
+dialog.reel {
+  width: min(94vw, 1040px, calc((93dvh - 223px) * 1.5));
+}
+@media (max-width: 740px) {
+  .hem-trace {
+    padding: 14px 12px;
+  }
+  .hem-header output {
+    font-size: 11px;
+  }
+  .hem-header strong {
+    font-size: 14px;
+  }
+  .credit {
+    font-size: 12px;
+  }
+}
+.notes .hem-trace {
+  margin-top: 22px;
 }

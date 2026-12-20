@@ -140,6 +140,63 @@ export const studies = {
     ],
     table: 'handoff',
   },
+  pendulum: {
+    lead: [
+      'How quickly does the swing die down? Follow the center of the hem as it passes under the two clamps.',
+      '摆幅衰减得有多快？跟着下摆中心，看它从两个肩夹下方来回摆过。',
+    ],
+    stats: [
+      ['60°', 'Release angle', '释放角'],
+      ['60 Hz', 'Physics rate', '物理频率'],
+      ['6 s', 'Elapsed time', '仿真时长'],
+    ],
+    text: [
+      'The first reverse swing reached −33.69°. On the next pass the hem reached +31.25°. The angle is measured from the downward vertical, looking along the line between the shoulders.',
+      '第一次反摆达到 −33.69°，摆回时达到 +31.25°。沿两肩连线看过去，以竖直向下为零度，测量悬点中心指向下摆中心的角度。',
+    ],
+    note: [
+      'The 360 simulation steps passed the solver’s convergence check. The plotted angle uses all 361 states including the starting pose. The film shows every second step.',
+      '360 个物理步均通过求解器收敛检查。曲线使用包含初态的 361 个姿态，影片每两步采一帧。',
+    ],
+  },
+  ziptrack: {
+    lead: [
+      'A small fold travels through the zipper tape. What has to move with it?',
+      '当褶皱经过拉链时，哪些细节需要跟着一起移动？',
+    ],
+    stats: [
+      ['15,792', 'Driver triangles', '低模三角面'],
+      ['309,660', 'Detail triangles', '高模三角面'],
+      ['30 Hz', 'Playback rate', '回放帧率'],
+    ],
+    text: [
+      'I bound each detail to nearby triangles on the coarse mesh in its starting pose. The same map reconstructs all 181 frames. This close-up follows the garment as it swings under gravity.',
+      '我在初始姿态下，把高模细节绑定到附近的低模三角形。181 帧共用同一套映射。这段特写跟着衣服在重力下的摆动移动。',
+    ],
+    note: [
+      'The zipper stays closed. This study tests how the surface carries small details. The object library has separate mechanical opening tests.',
+      '拉链在这段实验里保持闭合，重点是观察表面如何带动细节。拉头开合的力学实验单独收录在资产库中。',
+    ],
+  },
+  tailoring: {
+    lead: [
+      'A closer look at the surface. The quilting, pocket openings and edging all share the same cloth motion.',
+      '近看绗缝、口袋开口和包边。它们跟随同一层布料运动。',
+    ],
+    stats: [
+      ['4', 'Detail views', '细节视角'],
+      ['2,280', 'Image width · px', '图片宽度 · 像素'],
+      ['13', 'Sample frame', '采样帧号'],
+    ],
+    text: [
+      'I built the loft into the geometry and used a procedural material for the fabric and edge stripes. Near the two fixed shoulders I reduced the padding to keep the outer fabric from folding into itself.',
+      '我用几何塑造绗缝起伏，用程序化材质生成织物纹理和拼接线。两侧肩部固定点附近做了局部收薄，减少高模布面的折叠自交。',
+    ],
+    note: [
+      'No self-intersections were detected on the outer cloth surface in the 181 saved poses. This check excludes hardware and motion between samples.',
+      '181 个保存姿态的高模外层布面均未检出自交。这项检查不包括拉链等附件，也没有检查采样时刻之间的运动。',
+    ],
+  },
   first: {
     lead: [
       'Can a coarse simulation predict where the hem will land after the first fold?',

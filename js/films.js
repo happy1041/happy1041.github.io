@@ -132,6 +132,40 @@ export const films = {
       'handoff',
     ),
   ],
+  lod: [
+    clip('quilt', 'Binding', '高低模', null, null, 'winter-cover'),
+    clip(
+      'pendulum',
+      'Swing',
+      '悬挂摆动',
+      [
+        'A fixed camera tracks the six-second release. Select a peak on the angle trace to inspect that pose.',
+        '固定机位记录 6 秒摆动。点击曲线上的极值点，查看对应姿态。',
+      ],
+      'pendulum',
+    ),
+    clip(
+      'ziptrack',
+      'Close-up',
+      '拉链跟拍',
+      [
+        'The camera moves from the collar to the pocket. The orange and green jackets share the same trajectory.',
+        '镜头由立领沿前襟移向口袋。橙色和青柠色外套采用同一条运动轨迹。',
+      ],
+      'ziptrack',
+    ),
+    clip(
+      'detail',
+      'Materials',
+      '面料特写',
+      [
+        'Select a detail to magnify the image. All four views show frame 13.',
+        '选择要放大的位置。四张特写都取自第 13 帧。',
+      ],
+      'tailoring',
+      'chest-detail',
+    ),
+  ],
   shirt: [
     clip('shirt', 'Seven stages', '完整七段'),
     clip(
@@ -214,7 +248,55 @@ export const films = {
 };
 
 // Each comparison decodes one side-by-side film. Coordinates in the two halves share one camera.
+export const materials = [
+  {
+    id: 'chest',
+    name: ['Yoke', '肩片'],
+    study: 'tailoring',
+    caption: [
+      'Lime body, graphite yoke. The pale stitching follows the panel boundary.',
+      '青柠色衣身与石墨色肩片。浅色缝线沿拼接边缘延伸。',
+    ],
+  },
+  {
+    id: 'collar',
+    name: ['Collar', '立领'],
+    study: 'tailoring',
+    caption: ['The rolled collar edge reveals a dark inner facing.', '卷边的立领露出深色内侧。'],
+  },
+  {
+    id: 'side',
+    name: ['Zipper', '拉链'],
+    study: 'tailoring',
+    caption: [
+      'The zipper teeth, tape and pull travel with the bound surface.',
+      '拉链齿、织带和拉片随绑定后的表面运动。',
+    ],
+  },
+  {
+    id: 'pocket',
+    name: ['Pocket', '口袋'],
+    study: 'tailoring',
+    caption: ['The quilting tapers around each slanted pocket opening.', '绗缝在斜插袋的开口附近逐渐收薄。'],
+  },
+];
 export const pairs = {
+  quilt: {
+    left: 'winter-low',
+    right: 'winter-high',
+    track: 'winter-pair',
+    labels: [
+      ['Driver', '低模'],
+      ['Quilted', '绗缝高模'],
+    ],
+    rate: 30,
+    last: 180,
+    step: 1,
+    ratio: 1,
+    start: 13,
+    unit: ['frame', '帧'],
+  },
+
   bowl: {
     left: 'bowl-left',
     right: 'bowl-right',

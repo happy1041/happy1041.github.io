@@ -1,8 +1,9 @@
-import { films, pairs } from './films.js?v=4';
-import { studies } from './studies.js?v=4';
+import { attachTrace } from './hem.js?v=5';
+import { films, pairs, materials } from './films.js?v=5';
+import { studies } from './studies.js?v=5';
 import { fillTable } from './tables.js?v=2';
-import { splitView } from './viewer.js?v=4';
-import { work, objects } from './catalog.js?v=4';
+import { splitView, fabricDetail } from './viewer.js?v=5';
+import { work, objects } from './catalog.js?v=5';
 import { results } from './results.js?v=2';
 import { surface } from './fabric.js?v=2';
 
@@ -21,6 +22,19 @@ if (['en', 'zh'].includes(requestedLanguage)) zh = requestedLanguage === 'zh';
 const tr = (a, b) => (zh ? b : a);
 const read = (v) => (Array.isArray(v) ? tr(...v) : v);
 const data = [...work, ...objects];
+const tile = (item) => (item.id === 'lod' ? 'winter-cover' : item.id);
+function garmentCredit(full = true) {
+  const author = `<a href="https://github.com/k3yg4n/glamcam-makehuman-clothing-assets/tree/5906182768b85c11603dc7fc462704b27a003270/finalized_clothes/Winter_coat" rel="noopener" target="_blank">Winter Coat</a> · punkduck`;
+  const rights =
+    '<a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener" target="_blank">CC BY 3.0</a>';
+  const changes = full
+    ? tr(
+        'I adapted the silhouette, rebuilt the topology and added quilting, closures, materials and the simulated swing.',
+        '我根据原衣轮廓重建拓扑，改制袖形、绗缝和拉链，重新制作材质、仿真与渲染。',
+      )
+    : tr('The opening shots use a modified coat.', '片头外套经过重新建模、着色和仿真。');
+  return `<p class="credit">${author} · ${rights}<br class="only-full" ${full ? '' : 'hidden'}> ${changes}</p>`;
+}
 const modal = $('#detail');
 let article,
   restoreTarget,
@@ -208,7 +222,7 @@ function gallery() {
     .map(
       (item, i) => `
   <a class="card" href="#${item.id}" aria-haspopup="dialog">
-   <div class="cover"><img src="${media(item.id + '-small.webp')}" srcset="${media(item.id + '-small.webp')} ${i === 2 ? 864 : 840}w,${media(item.id + '.webp')} ${[1600, 1600, 1800, 1440][i]}w" sizes="(max-width:740px) 88vw,43vw" loading="${i < 2 ? 'eager' : 'lazy'}" alt=""><span class="id">/ ${two(i + 1)}</span><span class="view-count">${icon('play')}${films[item.id].length} ${tr('scenes', '组画面')}</span></div>
+   <div class="cover"><img src="${media(tile(item) + '-small.webp')}" srcset="${media(tile(item) + '-small.webp')} ${i === 2 ? 864 : 840}w,${media(tile(item) + '.webp')} ${[1600, 1600, 1800, 1440][i]}w" sizes="(max-width:740px) 88vw,43vw" loading="${i < 2 ? 'eager' : 'lazy'}" alt=""><span class="id">/ ${two(i + 1)}</span><span class="view-count">${icon('play')}${films[item.id].length} ${tr('scenes', '组画面')}</span></div>
    <div class="card-meta"><div><h3>${item.title}</h3><p>${read(item.subtitle)}</p></div><span class="round">${icon('rise')}</span></div>
   </a>`,
     )
@@ -217,7 +231,7 @@ function gallery() {
     .map(
       (item) => `
   <a class="obj" href="#${item.id}" aria-haspopup="dialog">
-   <div class="poster"><img src="${media(item.id + '-small.webp')}" loading="lazy" alt=""><span class="orbit-icon">${icon('orbit')}360°</span></div>
+   <div class="poster"><img src="${media(tile(item) + '-small.webp')}" loading="lazy" alt=""><span class="orbit-icon">${icon('orbit')}360°</span></div>
    <h3>${read(item.title)} ${icon('rise')}</h3>
   </a>`,
     )
@@ -364,7 +378,7 @@ function orbit(el, item) {
   };
 }
 
-const media = (file) => 'media/' + file + (/^(lod|box|velcro)[.-]/.test(file) ? '?v=2' : '');
+const media = (file) => 'media/' + file + (/^(box|velcro)[.-]/.test(file) ? '?v=2' : '');
 const ui = { tr, read, number, icon, media, reduced };
 const chapters = [
   [0, 'First fold', '首折'],
@@ -383,6 +397,7 @@ function stream(panel, film, caption) {
   <video src="${src}" poster="${media(film.poster + '.webp')}" controls playsinline muted preload="metadata" aria-label="${caption}" ${loop ? 'loop' : ''}></video>
   </div><a hidden class="no-film" href="${src}" target="_blank" rel="noopener">${tr('Open video', '直接打开视频')} ${icon('rise')}</a>`;
   const v = $('video', panel);
+  const detachTrace = id === 'pendulum' ? attachTrace(panel, v, tr) : null;
   v.onerror = () => $('.no-film', panel)?.removeAttribute('hidden');
   if (id === 'shirt') {
     panel.insertAdjacentHTML(
@@ -403,6 +418,7 @@ function stream(panel, film, caption) {
   }
   if (!reduced.matches) v.play().catch(() => {});
   return () => {
+    detachTrace?.();
     v.ontimeupdate = v.onerror = null;
     v.pause();
     v.removeAttribute('src');
@@ -412,7 +428,7 @@ function stream(panel, film, caption) {
 function revolve(panel, item) {
   const rot = tr('Drag to rotate', '拖动旋转');
   panel.innerHTML = `<div class="turn" tabindex="0" role="group" aria-label="${rot}">
-    <img alt="${read(item.title)}" src="${media(item.id + '.webp')}"><canvas width="640" height="512" hidden></canvas>
+    <img alt="${read(item.title)}" src="${media(tile(item) + '.webp')}"><canvas width="640" height="512" hidden></canvas>
     <span class="turn-caption">${icon('orbit')}${rot}</span>
   </div>
   <div class="orbit-controls"><button disabled class="round" aria-label="${tr('Auto rotate', '自动旋转')}">${icon('play')}</button><input disabled aria-label="${tr('Viewing angle', '观察角度')}" type="range" min="0" max="35" value="0"><output>0°</output></div>`;
@@ -420,6 +436,39 @@ function revolve(panel, item) {
 }
 function panelAddress(item, film) {
   return '#' + item.id + (film === films[item.id][0] ? '' : '/' + film.id);
+}
+
+function selectedMaterial() {
+  const requested = location.hash.split('/')[2];
+  return materials.find((m) => m.id === requested) || materials[0];
+}
+function materialPanel(panel, item, film, info) {
+  panel.innerHTML = `<div class="macro-host"></div>
+  <div class="material-controls"><div class="slices" role="group" aria-label="${tr('Detail', '面料细节')}">
+    ${materials.map((m) => `<button data-asset="${m.id}">${read(m.name)}</button>`).join('')}
+  </div><a class="source-link" target="_blank" rel="noopener">${tr('Open image', '查看大图')}${icon('rise')}</a></div>`;
+  const host = $('.macro-host', panel),
+    buttons = all('[data-asset]', panel);
+  function open(m, user = false) {
+    if (user)
+      history.replaceState(
+        history.state,
+        '',
+        panelAddress(item, film) + (m.id === 'chest' ? '' : '/' + m.id),
+      );
+    panel.dataset.material = m.id;
+    describe(item, { ...film, study: m.study });
+    const caption = read(m.caption);
+    info.textContent = caption;
+    fabricDetail(host, caption, ui, m.id);
+    $('.material-controls .source-link', panel).href = media(m.id + '-detail.webp');
+    mark(buttons, buttons[materials.indexOf(m)]);
+  }
+  buttons.forEach((btn, j) => (btn.onclick = () => open(materials[j], true)));
+  open(selectedMaterial());
+  return () => {
+    delete panel.dataset.material;
+  };
 }
 
 function display(el, item, view) {
@@ -438,10 +487,9 @@ function display(el, item, view) {
   function choose(i, user = false) {
     const film = tabs[i];
     if (current === film.id) return;
-    const asset = '';
     clear();
     current = film.id;
-    if (user) history.replaceState(history.state, '', panelAddress(item, film) + asset);
+    if (user) history.replaceState(history.state, '', panelAddress(item, film));
     mark(buttons, buttons[i]);
     // A new chapter can be shorter than the previous one. Keep it in view on a phone.
     const oldTop = el.getBoundingClientRect().top;
@@ -455,7 +503,7 @@ function display(el, item, view) {
         : read(film.caption || item.caption);
     $('.media-caption', el).textContent = caption;
     if (film.id === 'spin') clear = revolve(panel, item);
-
+    else if (film.id === 'detail') clear = materialPanel(panel, item, film, $('.media-caption', el));
     else if (pairs[film.id]) clear = splitView(panel, film.id, pairs[film.id], caption, ui);
     else clear = stream(panel, film, caption);
     if (user && matchMedia('(max-width:1000px)').matches) {
@@ -498,6 +546,7 @@ function describe(item, film) {
         ? `<p class="body-copy">${read(trial.note)}</p>`
         : '') +
     (links ? `<div class="inline-links">${links}</div>` : '');
+  if (item.id === 'lod') notes.insertAdjacentHTML('beforeend', garmentCredit());
   if (key) fillTable($('.data-block', notes), key, read(trial.note), ui);
 }
 
@@ -510,6 +559,9 @@ function graph(item) {
 }
 
 const shots = [
+  'quilt',
+  'pendulum',
+  'ziptrack',
   'bowl',
   'slip',
   'sphere',
@@ -535,13 +587,13 @@ function showReel() {
   modal.classList.add('reel');
   document.title = tr('Showreel', '作品短片') + ' — Junyu Zhong';
   const small = matchMedia('(max-width:740px)').matches || navigator.connection?.saveData;
-  const src = media(small ? 'film12-mobile.mp4' : 'film12.mp4');
+  const src = media(small ? 'motion-reel-mobile.mp4' : 'motion-reel.mp4');
   $('#sheet').innerHTML =
     `<h2 id="detail-title" class="sr-only">${tr('Simulation showreel', '仿真作品短片')}</h2>
-    <video src="${src}" controls playsinline muted poster="${media('pd.webp')}" aria-label="${tr('Showreel of 12 simulation studies', '12 个仿真镜头剪辑')}"></video>
+    <video src="${src}" controls playsinline muted poster="${media('winter-cover.webp')}" aria-label="${tr('Showreel of 15 simulation studies', '15 个仿真镜头剪辑')}"></video>
     <div class="reel-track">${shots.map(([it, f], i) => `<button aria-label="${two(i + 1)} · ${read(it.title)} · ${read(f.label)}"></button>`).join('')}</div>
     <div class="reel-bar"><div><span class="eyebrow"></span><h3></h3></div>
-    <a id="inspect" class="text-link" href="#pd">${tr('Open study', '进入实验')}${icon('rise')}</a></div>`;
+    <a id="inspect" class="text-link" href="#lod">${tr('Open study', '进入实验')}${icon('rise')}</a></div>${garmentCredit(false)}`;
   const v = $('#sheet video'),
     link = $('#inspect'),
     dots = all('.reel-track button');
@@ -578,7 +630,7 @@ function showReel() {
   };
   v.onerror = () => {
     $('.reel-track').innerHTML =
-      `<a class="no-film" href="${media('film12.mp4')}">${tr('Open the film', '打开短片')}</a>`;
+      `<a class="no-film" href="${media('motion-reel.mp4')}">${tr('Open the film', '打开短片')}</a>`;
   };
   const from = history.state?.shot;
   if (Number.isInteger(from) && shots[from]) seek(from);
@@ -597,6 +649,13 @@ function showReel() {
 }
 function show(item, view) {
   const selected = films[item.id].find((v) => v.id === view) || films[item.id][0];
+  if (
+    article === item &&
+    modal.open &&
+    $('.panel')?.dataset.current === selected.id &&
+    (selected.id !== 'detail' || $('.panel').dataset.material === selectedMaterial().id)
+  )
+    return;
   dispose();
   const group = work.includes(item) ? work : objects;
   article = item;
@@ -617,6 +676,15 @@ function show(item, view) {
 function route() {
   const [id, view] = location.hash.slice(1).split('/');
   const it = data.find((x) => x.id === id);
+  if (id === 'lod' && view && !films.lod.some((f) => f.id === view))
+    history.replaceState(history.state, '', '#lod');
+  if (
+    id === 'lod' &&
+    view === 'detail' &&
+    location.hash.split('/')[2] &&
+    !materials.some((m) => m.id === location.hash.split('/')[2])
+  )
+    history.replaceState(history.state, '', '#lod/detail');
   if (id === 'reel') showReel();
   else if (it) show(it, view);
   else if (modal.open) {

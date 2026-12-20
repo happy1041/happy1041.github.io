@@ -100,7 +100,14 @@ export function splitView(el, id, pair, caption, ui) {
     draw();
   }
   buttons.forEach((btn, i) => {
-    btn.onclick = () => mix([100, 50, 0, -1][i]);
+    btn.onclick = () => {
+      mix([100, 50, 0, -1][i]);
+      // Keep the wipe above the controls when a touch screen scrolls the buttons into view.
+      const area = wipe.getBoundingClientRect();
+      const head = dialog.querySelector('.dialog-head').getBoundingClientRect().bottom + 10;
+      if (area.top < head && area.height + 106 <= dialog.clientHeight - 78)
+        dialog.scrollTop += area.top - head;
+    };
   });
   rng.oninput = () => mix(+rng.value);
   get('.wipe').onkeydown = (e) => {
@@ -202,7 +209,7 @@ export function fabricDetail(el, caption, ui, asset) {
   const again = tr('Reset zoom', '还原'),
     closer = tr('Zoom in', '放大');
   el.innerHTML = `<button class="macro" aria-label="${closer}" aria-pressed="false">
-    <img draggable="false" alt="${caption}" src="${file}" width="2040" height="1360">
+    <img draggable="false" alt="${caption}" src="${file}" width="2280" height="1520">
     <span>${icon('plus')}<small>${closer}</small></span>
    </button>`;
   const btn = el.querySelector('button'),
