@@ -57,41 +57,6 @@ export const work = [
     links: [['NeDO by Zhou et al.', 'NeDO 原项目 · Zhou 等', 'https://zhoujingyu.com/nedo/']],
   },
   {
-    id: 'lod',
-    title: 'LOD Binding',
-    subtitle: ['Motion transfer across meshes', '高低模运动传递'],
-    category: ['Geometry processing  /  Binding of Mesh', '几何处理  /  Binding of Mesh'],
-    caption: [
-      'Drag over the VORAN jacket to compare the 42,779-triangle driver with the textured 3,317,816-triangle surface.',
-      '拖动分界线对照 VORAN 的 42,779 面驱动网格和 3,317,816 面原贴图高模。',
-    ],
-    lead: [
-      'Can one lightweight simulation carry the seams, quilting and zippers of a detailed jacket?',
-      '只模拟轻量网格，能否让绗缝、拼接和拉链跟着衣身一起运动？',
-    ],
-    text: [
-      'I adapted Blender’s Surface Deform binding in C++ and reconstructed each frame with NumPy. The jacket keeps the UVs and original materials of the detailed mesh. I checked all 73 frames against Blender.',
-      '我把 Blender Surface Deform 的绑定流程移植到独立 C++ 工具，用 NumPy 逐帧重建高模，保留原 UV 与面料贴图。用同一段 VORAN 运动，逐帧对照了 Blender 的 73 帧输出。',
-    ],
-    stats: [
-      ['21,330', 'Input vertices', '低模顶点'],
-      ['1,742,702', 'Output vertices', '高模顶点'],
-      ['73', 'Frames', '采样帧'],
-    ],
-    note: [
-      'Maximum relative difference from the Blender reference was 5.01 × 10⁻⁷. This measures transfer fidelity. The underlying cloth motion comes from the input simulation.',
-      '与 Blender 参考序列的最大相对误差为 5.01 × 10⁻⁷。该误差衡量传递一致性，布料运动本身由输入的低模仿真决定。',
-    ],
-    links: [
-      ['Source on GitHub', 'GitHub 源码', 'https://github.com/happy1041/Binding-of-Mesh'],
-      [
-        'VORAN validation',
-        'VORAN 验证数据',
-        'https://github.com/happy1041/Binding-of-Mesh/tree/verify/verification',
-      ],
-    ],
-  },
-  {
     id: 'shirt',
     title: 'Shirt527',
     subtitle: ['Dual-arm robotic folding', '双臂机器人叠衣'],

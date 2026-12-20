@@ -132,72 +132,6 @@ export const films = {
       'handoff',
     ),
   ],
-  lod: [
-    clip('lod', 'VORAN', 'VORAN', null, null, 'lod'),
-    clip(
-      'puma',
-      'PUMA',
-      'PUMA 短袖',
-      [
-        'Drag to compare the 49,000-face driver with the 399,200-face shirt. Follow the original print through the folds.',
-        '对照 49,000 面驱动网格和 399,200 面的 PUMA 短袖。胸前印花随褶皱一起变形。',
-      ],
-      'tee',
-      'puma-cover',
-    ),
-    clip(
-      'lilac',
-      'Lilac',
-      '紫色短款',
-      [
-        'A 47,948-face shell drives a 48,211-face puffer. Compare the quilting, drawcord and hood on the same frame.',
-        '用 47,948 面的壳驱动 48,211 面的淡紫羽绒服。逐帧对照绗缝、腰绳和兜帽。',
-      ],
-      'puffer',
-      'lilac-cover',
-    ),
-    clip(
-      'detail',
-      'Material',
-      '面料',
-      [
-        'VORAN, frame 23. Inspect the collar, shoulder seam, chest logo and zipper teeth.',
-        'VORAN 第 23 帧。可放大查看领口绒面、肩线、胸标和拉链。',
-      ],
-      'material',
-      'voran-detail',
-    ),
-    clip(
-      'voran20',
-      '20 s',
-      '20 秒',
-      [
-        'A separate VORAN swing with air damping set to 0.4. Driver on the left, textured output on the right.',
-        'VORAN 的另一条轨迹。空气阻尼设为 0.4。左侧是驱动网格，右侧是贴图高模。',
-      ],
-      'long',
-    ),
-    clip(
-      'swing',
-      'Swing',
-      '自由摆动',
-      [
-        'Long puffer, jacket and shirt, left to right. A 75° release under gravity, without wind.',
-        '从左至右为长款羽绒服、夹克和衬衫。三件衣物从 75° 静止释放，无风。',
-      ],
-      'hang',
-    ),
-    clip(
-      'gust',
-      'Gust',
-      '阵风',
-      [
-        'Shirt, jacket and long puffer, left to right. Five seconds of changing wind on a shared line.',
-        '从左至右为衬衫、夹克和长款羽绒服。同一根晾衣绳上，风向在五秒内改变。',
-      ],
-      'wind',
-    ),
-  ],
   shirt: [
     clip('shirt', 'Seven stages', '完整七段'),
     clip(
@@ -280,52 +214,7 @@ export const films = {
 };
 
 // Each comparison decodes one side-by-side film. Coordinates in the two halves share one camera.
-const garmentPair = (asset, track) => ({
-  left: asset + '-low',
-  right: asset + '-high',
-  track,
-  labels: [
-    ['Driver', '低模'],
-    ['Textured', '贴图高模'],
-  ],
-  rate: 24,
-  last: 72,
-  step: 1,
-  ratio: 1,
-  start: 23,
-  unit: ['frame', '帧'],
-});
-
-export const materials = [
-  {
-    id: 'voran',
-    name: 'VORAN',
-    study: 'material',
-    caption: films.lod.find((f) => f.id === 'detail').caption,
-  },
-  {
-    id: 'puma',
-    name: 'PUMA',
-    study: 'teeMaterial',
-    caption: [
-      'PUMA, frame 23. Zoom in on the printed logo and the seam at the collar.',
-      'PUMA 第 23 帧。放大可看胸前图案的变形和领口走线。',
-    ],
-  },
-  {
-    id: 'lilac',
-    name: ['Lilac', '淡紫羽绒服'],
-    study: 'pufferMaterial',
-    caption: [
-      'Lilac puffer, frame 23. Magnify the cinched waist, toggles and placket.',
-      '淡紫羽绒服第 23 帧。放大可看收腰处的皱褶、绳扣与门襟。',
-    ],
-  },
-];
 export const pairs = {
-  lod: garmentPair('voran', 'lod'),
-  puma: garmentPair('puma', 'puma-pair'),
-  lilac: garmentPair('lilac', 'lilac-pair'),
   bowl: {
     left: 'bowl-left',
     right: 'bowl-right',

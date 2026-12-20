@@ -1,8 +1,8 @@
-import { films, pairs, materials } from './films.js?v=3';
-import { studies } from './studies.js?v=3';
+import { films, pairs } from './films.js?v=4';
+import { studies } from './studies.js?v=4';
 import { fillTable } from './tables.js?v=2';
-import { splitView, fabricDetail } from './viewer.js?v=3';
-import { work, objects } from './catalog.js?v=3';
+import { splitView } from './viewer.js?v=4';
+import { work, objects } from './catalog.js?v=4';
 import { results } from './results.js?v=2';
 import { surface } from './fabric.js?v=2';
 
@@ -422,39 +422,6 @@ function panelAddress(item, film) {
   return '#' + item.id + (film === films[item.id][0] ? '' : '/' + film.id);
 }
 
-function selectedMaterial() {
-  const requested = location.hash.split('/')[2];
-  return materials.find((m) => m.id === requested) || materials[0];
-}
-function materialPanel(panel, item, film, info) {
-  panel.innerHTML = `<div class="macro-host"></div>
-  <div class="material-controls"><div class="slices" role="group" aria-label="${tr('Garment', '服装')}">
-    ${materials.map((m) => `<button data-asset="${m.id}">${read(m.name)}</button>`).join('')}
-  </div><a class="source-link" target="_blank" rel="noopener">${tr('Open image', '查看大图')}${icon('rise')}</a></div>`;
-  const host = $('.macro-host', panel),
-    buttons = all('[data-asset]', panel);
-  function open(m, user = false) {
-    if (user)
-      history.replaceState(
-        history.state,
-        '',
-        panelAddress(item, film) + (m.id === 'voran' ? '' : '/' + m.id),
-      );
-    panel.dataset.material = m.id;
-    describe(item, { ...film, study: m.study });
-    const caption = read(m.caption);
-    info.textContent = caption;
-    fabricDetail(host, caption, ui, m.id);
-    $('.material-controls .source-link', panel).href = media(m.id + '-detail.webp');
-    mark(buttons, buttons[materials.indexOf(m)]);
-  }
-  buttons.forEach((btn, j) => (btn.onclick = () => open(materials[j], true)));
-  open(selectedMaterial());
-  return () => {
-    delete panel.dataset.material;
-  };
-}
-
 function display(el, item, view) {
   const tabs = films[item.id];
   el.innerHTML = `<div class="mode-tabs" role="group" aria-label="${tr('Gallery', '实验与视图')}" style="--count:${tabs.length}">${tabs
@@ -471,7 +438,7 @@ function display(el, item, view) {
   function choose(i, user = false) {
     const film = tabs[i];
     if (current === film.id) return;
-    const asset = film.id === 'detail' && ['puma', 'lilac'].includes(current) ? '/' + current : '';
+    const asset = '';
     clear();
     current = film.id;
     if (user) history.replaceState(history.state, '', panelAddress(item, film) + asset);
@@ -488,7 +455,7 @@ function display(el, item, view) {
         : read(film.caption || item.caption);
     $('.media-caption', el).textContent = caption;
     if (film.id === 'spin') clear = revolve(panel, item);
-    else if (film.id === 'detail') clear = materialPanel(panel, item, film, $('.media-caption', el));
+
     else if (pairs[film.id]) clear = splitView(panel, film.id, pairs[film.id], caption, ui);
     else clear = stream(panel, film, caption);
     if (user && matchMedia('(max-width:1000px)').matches) {
@@ -531,16 +498,6 @@ function describe(item, film) {
         ? `<p class="body-copy">${read(trial.note)}</p>`
         : '') +
     (links ? `<div class="inline-links">${links}</div>` : '');
-  if (['puma', 'lilac'].includes(film.id)) {
-    const links = $('.inline-links', notes);
-    const original = document.createElement('a');
-    original.className = 'text-link';
-    original.href = media(film.id + '.mp4');
-    original.rel = 'noopener';
-    original.target = '_blank';
-    original.innerHTML = tr('Original studio take', '原机位回放') + icon('rise');
-    links.prepend(original);
-  }
   if (key) fillTable($('.data-block', notes), key, read(trial.note), ui);
 }
 
@@ -553,9 +510,6 @@ function graph(item) {
 }
 
 const shots = [
-  'lod',
-  'swing',
-  'gust',
   'bowl',
   'slip',
   'sphere',
@@ -581,13 +535,13 @@ function showReel() {
   modal.classList.add('reel');
   document.title = tr('Showreel', '作品短片') + ' — Junyu Zhong';
   const small = matchMedia('(max-width:740px)').matches || navigator.connection?.saveData;
-  const src = media(small ? 'reel-mobile.mp4' : 'reel.mp4');
+  const src = media(small ? 'film12-mobile.mp4' : 'film12.mp4');
   $('#sheet').innerHTML =
     `<h2 id="detail-title" class="sr-only">${tr('Simulation showreel', '仿真作品短片')}</h2>
-    <video src="${src}" controls playsinline muted poster="${media('lod.webp')}" aria-label="${tr('Showreel of 15 simulation studies', '15 个仿真镜头剪辑')}"></video>
+    <video src="${src}" controls playsinline muted poster="${media('pd.webp')}" aria-label="${tr('Showreel of 12 simulation studies', '12 个仿真镜头剪辑')}"></video>
     <div class="reel-track">${shots.map(([it, f], i) => `<button aria-label="${two(i + 1)} · ${read(it.title)} · ${read(f.label)}"></button>`).join('')}</div>
     <div class="reel-bar"><div><span class="eyebrow"></span><h3></h3></div>
-    <a id="inspect" class="text-link" href="#lod">${tr('Open study', '进入实验')}${icon('rise')}</a></div>`;
+    <a id="inspect" class="text-link" href="#pd">${tr('Open study', '进入实验')}${icon('rise')}</a></div>`;
   const v = $('#sheet video'),
     link = $('#inspect'),
     dots = all('.reel-track button');
@@ -624,7 +578,7 @@ function showReel() {
   };
   v.onerror = () => {
     $('.reel-track').innerHTML =
-      `<a class="no-film" href="${media('reel.mp4')}">${tr('Open the film', '打开短片')}</a>`;
+      `<a class="no-film" href="${media('film12.mp4')}">${tr('Open the film', '打开短片')}</a>`;
   };
   const from = history.state?.shot;
   if (Number.isInteger(from) && shots[from]) seek(from);
@@ -643,13 +597,6 @@ function showReel() {
 }
 function show(item, view) {
   const selected = films[item.id].find((v) => v.id === view) || films[item.id][0];
-  if (
-    article === item &&
-    modal.open &&
-    $('.panel')?.dataset.current === selected.id &&
-    (selected.id !== 'detail' || $('.panel').dataset.material === selectedMaterial().id)
-  )
-    return;
   dispose();
   const group = work.includes(item) ? work : objects;
   article = item;
