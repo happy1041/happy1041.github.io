@@ -140,23 +140,58 @@ export const studies = {
     ],
     table: 'handoff',
   },
-  pendulum: {
+  flex: {
+    lead: ['How much does the coat change shape as it swings?', '扣掉整件衣服的摆动，布料本身变了多少？'],
+    stats: [
+      ['6.65 mm', 'Firm · RMS', '原刚度 · RMS'],
+      ['49.48 mm', 'Soft · RMS', '调软后 · RMS'],
+      ['6 s', 'Time window', '统计时长'],
+    ],
+    text: [
+      'Both runs use the same coat and hanger. I reduced the elastic modulus from 3.2 to 0.55 MPa and varied the bending stiffness by region. Watch the hem curl and the sleeves swing inward on the right.',
+      '两组用同一件外套和同一个衣架。右侧将杨氏模量从 3.2 降至 0.55 MPa，并分区调整弯曲刚度。留意下摆怎样卷曲，袖口怎样向内收。',
+    ],
+    note: [
+      'At each step I aligned the driver with its initial pose, removing translation and rotation. The numbers show the area-weighted RMS displacement over 360 steps. They measure deformation in this test. The settings have no calibration to a physical fabric.',
+      '每一步先把低模与初态做刚体配准，去掉平移和转动，再按顶点分摊的面积和 360 个时间步计算位移均方根。这个量描述本次形变幅度，材料参数未经实物标定。',
+    ],
+  },
+  hanger: {
     lead: [
-      'How quickly does the swing die down? Follow the center of the hem as it passes under the two clamps.',
-      '摆幅衰减得有多快？跟着下摆中心，看它从两个肩夹下方来回摆过。',
+      'What holds the coat up when every cloth vertex is free to move?',
+      '衣服上没有固定点，两肩是怎么挂住的？',
     ],
     stats: [
-      ['60°', 'Release angle', '释放角'],
+      ['48.6 cm', 'Hanger width', '衣架宽度'],
+      ['0', 'Pinned vertices', '固定顶点'],
+      ['0.50', 'Friction · μ', '接触摩擦系数'],
+    ],
+    text: [
+      'The wooden arms support the shoulders through contact and friction. The cloth settles onto both sides within 0.05 seconds of release. Watch how the collar shifts against the wood.',
+      '木架两端靠接触和摩擦托住双肩。释放后 0.05 秒，两侧布面都已进入接触范围。留意领口和木架之间的相对滑动。',
+    ],
+    note: [
+      'I modelled the hook as a hinge about the rail, with no sliding along it. The front panel stays intact in the simulation. The cutaway only changes what the camera sees.',
+      '挂钩简化为绕横杆转动的铰链，沿杆方向固定。仿真中的前襟始终完整，剖视只改变镜头里可见的部分。',
+    ],
+  },
+  pendulum: {
+    lead: [
+      'The hanger turns back first. How long does the hem keep moving?',
+      '衣架先回头，下摆还会继续向前摆多久？',
+    ],
+    stats: [
+      ['83 ms', 'First turn lag', '首次折返时差'],
       ['60 Hz', 'Physics rate', '物理频率'],
       ['6 s', 'Elapsed time', '仿真时长'],
     ],
     text: [
-      'The first reverse swing reached −33.69°. On the next pass the hem reached +31.25°. The angle is measured from the downward vertical, looking along the line between the shoulders.',
-      '第一次反摆达到 −33.69°，摆回时达到 +31.25°。沿两肩连线看过去，以竖直向下为零度，测量悬点中心指向下摆中心的角度。',
+      'At the first turn the hanger reaches −31.76° at step 50. The center of the hem reaches −40.68° five steps later. Both angles use the downward vertical through the pivot as zero.',
+      '第一次反摆时，衣架在第 50 步到达 −31.76°。再过 5 步，下摆中心才到达 −40.68°。两个角度都以悬点处竖直向下为零度。',
     ],
     note: [
-      'The 360 simulation steps passed the solver’s convergence check. The plotted angle uses all 361 states including the starting pose. The film shows every second step.',
-      '360 个物理步均通过求解器收敛检查。曲线使用包含初态的 361 个姿态，影片每两步采一帧。',
+      'All 360 steps met the solver’s convergence check. The curves include the initial pose and every step. The film samples even steps, so at an odd step the image is 1/60 s earlier.',
+      '360 个物理步均通过求解器收敛检查。曲线包含初态和每个物理步。视频只采偶数步，选中奇数步时，画面早 1/60 秒。',
     ],
   },
   ziptrack: {
@@ -186,15 +221,15 @@ export const studies = {
     stats: [
       ['4', 'Detail views', '细节视角'],
       ['2,280', 'Image width · px', '图片宽度 · 像素'],
-      ['13', 'Sample frame', '采样帧号'],
+      ['15', 'Sample frame', '采样帧号'],
     ],
     text: [
-      'I built the loft into the geometry and used a procedural material for the fabric and edge stripes. Near the two fixed shoulders I reduced the padding to keep the outer fabric from folding into itself.',
-      '我用几何塑造绗缝起伏，用程序化材质生成织物纹理和拼接线。两侧肩部固定点附近做了局部收薄，减少高模布面的折叠自交。',
+      'I built the loft into the geometry and used a procedural material for the fabric and edge stripes. I tapered the padding at the shoulders and where the sleeves brush the body.',
+      '我用几何塑造绗缝起伏，用程序化材质生成织物纹理和拼接线。我在肩部受力区、袖子内侧和衣身两边收薄绗缝，给摆动留出空间。',
     ],
     note: [
-      'No self-intersections were detected on the outer cloth surface in the 181 saved poses. This check excludes hardware and motion between samples.',
-      '181 个保存姿态的高模外层布面均未检出自交。这项检查不包括拉链等附件，也没有检查采样时刻之间的运动。',
+      'In 181 saved poses, the outer cloth showed no detected self-intersection or penetration of the hanger. These checks exclude hardware and motion between samples.',
+      '181 个保存姿态中，高模外层布面均未检出自交或穿过衣架。这项检查不包括拉链等附件，也不覆盖采样之间的运动。',
     ],
   },
   first: {

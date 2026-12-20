@@ -2498,7 +2498,7 @@ dialog.reel {
   }
 }
 
-/* The hem trace is synchronized to saved simulation poses. */
+/* Signed angles about the hanger pivot. Each sample corresponds to one physics step. */
 .hem-trace {
   padding: 16px 18px 12px;
   margin-top: 16px;
@@ -2519,16 +2519,90 @@ dialog.reel {
   font-weight: 535;
   letter-spacing: -0.02em;
 }
+.hem-header {
+  flex-wrap: wrap;
+}
 .hem-header output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  color: var(--ink);
+  font: 12px/1.45 var(--mono);
+}
+.hem-header output span {
+  white-space: nowrap;
+}
+.hem-header output span:nth-child(2) {
   color: var(--blue);
-  font: 13px var(--mono);
-  white-space: pre;
+}
+.hem-header output span:nth-child(3) {
+  color: #995220;
 }
 .hem-drawing {
   position: relative;
-  height: clamp(75px, 11vh, 130px);
+  height: clamp(84px, 11vh, 130px);
   margin: 12px 6px 7px;
 }
+.hem-drawing polyline {
+  fill: none;
+  stroke-linejoin: round;
+}
+.turn-marks {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.turn-marks > span {
+  font-weight: 500;
+  margin-right: auto;
+}
+.turn-marks button {
+  color: #83441a;
+  background: #fcf0e5;
+  border-radius: 6px;
+  padding: 6px 9px;
+  min-height: 32px;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+.turn-marks button:last-child {
+  color: var(--blue);
+  background: #ebf0ff;
+}
+.turn-marks button:hover,
+.turn-marks button.current {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.time-line i:first-child {
+  background: var(--blue);
+}
+.time-line i:last-child {
+  background: #995220;
+  width: 8px;
+  height: 8px;
+}
+@media (max-width: 440px) {
+  .turn-marks {
+    gap: 5px;
+  }
+  .turn-marks button {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .hem-header {
+    gap: 5px 10px;
+  }
+  .hem-header output {
+    gap: 2px 8px;
+  }
+}
+
 .hem-drawing svg,
 .hem-drawing input {
   position: absolute;

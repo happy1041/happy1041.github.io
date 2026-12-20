@@ -59,19 +59,19 @@ export const work = [
   {
     id: 'lod',
     title: 'LOD Binding',
-    subtitle: ['From cloth simulation to quilted outerwear', '从布料仿真到绗缝外套'],
+    subtitle: ['A quilted coat on a swinging hanger', '衣架上的绗缝外套'],
     category: ['Geometry processing  /  Motion transfer', '几何处理  /  运动传递'],
     caption: [
-      'Drag across the jacket to compare the driver with the quilted surface at the same instant. The 181 samples span six seconds.',
-      '拖动分界线，对照同一时刻的低模和绗缝高模。6 秒内共采样 181 帧。',
+      'Drag the divider across the sleeves and hem. Both sides show the same instant in a six-second swing.',
+      '拖动分界线，观察袖口和下摆。两侧显示同一时刻的低模与绗缝高模，整段摆动持续 6 秒。',
     ],
     lead: [
-      'Can a light mesh carry a quilted jacket, down to the teeth of the zipper?',
-      '只模拟一层轻量网格，能让整件外套的绗缝和拉链齿跟着摆动吗？',
+      'Can a single layer of cloth carry the motion of a whole coat, down to the zipper teeth?',
+      '只模拟一层布，能让外套上的每道绗缝、每颗拉链齿都跟着摆动吗？',
     ],
     text: [
-      'I rebuilt the shell from cross-sections of a winter coat. I fixed four points at each shoulder and released it from 60°. A surface binding transfers the motion from the shell to the quilting, cuffs, pockets and zipper.',
-      '我从冬装模型提取截面，重建了单层布壳。每个肩部固定 4 个顶点，从 60° 静止释放。通过表面绑定，把布壳的运动传递到绗缝、袖口、口袋和拉链齿。',
+      'I hung the coat on a curved wooden hanger and released both from 60°. The shoulders can slide on the wood. I softened the body and sleeves and kept the collar firmer so it holds its shape.',
+      '我把外套套在弧形木衣架上，一起从 60° 静止释放。两肩可以沿木架滑动。我调软了衣身和袖子，让立领保留足够的支撑。',
     ],
     stats: [
       ['8,022', 'Driver vertices', '低模顶点'],
@@ -79,8 +79,8 @@ export const work = [
       ['20.1×', 'Vertex ratio', '顶点数之比'],
     ],
     note: [
-      'The loft comes from the detailed surface. Only the low mesh participates in the dynamics. The two clamps mark fixed regions. Neither the clamps nor the down filling have a separate physical model.',
-      '蓬松轮廓来自高模几何。动力学只计算低模。画面里的肩夹标出固定区域，夹具和羽绒填充物没有单独参与求解。',
+      'The coarse shell handles contact with the hanger. A single surface binding carries its motion to the quilting, pockets and fasteners in all 181 frames. The loft comes from the surface geometry.',
+      '低模布壳负责和衣架接触。181 帧共用一套表面绑定，把布壳的运动传给绗缝、口袋和拉链。蓬松感来自高模几何。',
     ],
     links: [['Binding code', '绑定代码', 'https://github.com/happy1041/Binding-of-Mesh/tree/main/scripts']],
   },

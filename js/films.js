@@ -135,12 +135,33 @@ export const films = {
   lod: [
     clip('quilt', 'Binding', '高低模', null, null, 'winter-cover'),
     clip(
+      'flex',
+      'Stiffness',
+      '软硬对照',
+      [
+        'Same hanger, release and camera. Compare the cuffs as they swing through the bottom and the hem as it turns.',
+        '同一衣架、初始姿态和机位。过最低点时看两只袖口，反摆时看下摆。',
+      ],
+      'flex',
+      'winter-firm',
+    ),
+    clip(
+      'hanger',
+      'Hanger',
+      '衣架剖视',
+      [
+        'The camera follows the hanger. The green edge marks a temporary cutaway in the render.',
+        '镜头跟随衣架。绿色边线标出渲染时临时隐去的区域，能看到木架两端抵住肩部。',
+      ],
+      'hanger',
+    ),
+    clip(
       'pendulum',
       'Swing',
       '悬挂摆动',
       [
-        'A fixed camera tracks the six-second release. Select a peak on the angle trace to inspect that pose.',
-        '固定机位记录 6 秒摆动。点击曲线上的极值点，查看对应姿态。',
+        'A fixed camera shows the swing. Drag along the curves or select a turning point to pause.',
+        '固定机位记录整段摆动。拖动曲线或点选转折点，比较下摆和衣架的角度。',
       ],
       'pendulum',
     ),
@@ -159,8 +180,8 @@ export const films = {
       'Materials',
       '面料特写',
       [
-        'Select a detail to magnify the image. All four views show frame 13.',
-        '选择要放大的位置。四张特写都取自第 13 帧。',
+        'Select a detail to magnify the image. All four views show frame 15.',
+        '选择要放大的位置。四张特写都取自第 15 帧。',
       ],
       'tailoring',
       'chest-detail',
@@ -262,7 +283,7 @@ export const materials = [
     id: 'collar',
     name: ['Collar', '立领'],
     study: 'tailoring',
-    caption: ['The rolled collar edge reveals a dark inner facing.', '卷边的立领露出深色内侧。'],
+    caption: ['The wooden hanger sits just inside the rolled collar.', '木架从卷边的立领内侧穿出。'],
   },
   {
     id: 'side',
@@ -281,6 +302,22 @@ export const materials = [
   },
 ];
 export const pairs = {
+  flex: {
+    left: 'winter-firm',
+    right: 'winter-soft',
+    track: 'winter-flex',
+    labels: [
+      ['Firm', '原刚度'],
+      ['Soft', '调软后'],
+    ],
+    parallel: true,
+    rate: 30,
+    last: 180,
+    step: 1,
+    ratio: 1,
+    start: 26,
+    unit: ['frame', '帧'],
+  },
   quilt: {
     left: 'winter-low',
     right: 'winter-high',
@@ -293,7 +330,7 @@ export const pairs = {
     last: 180,
     step: 1,
     ratio: 1,
-    start: 13,
+    start: 15,
     unit: ['frame', '帧'],
   },
 

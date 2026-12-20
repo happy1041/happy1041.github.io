@@ -184,7 +184,7 @@ export function splitView(el, id, pair, caption, ui) {
     if (reduced.matches) v.pause();
   };
   reduced.addEventListener('change', onPref);
-  mix(50);
+  mix(pair.parallel ? -1 : 50);
   stamp(start);
   if (ctx && v.canPlayType('video/mp4')) {
     v.preload = 'auto';

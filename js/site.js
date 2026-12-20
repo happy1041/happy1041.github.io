@@ -1,9 +1,9 @@
-import { attachTrace } from './hem.js?v=5';
-import { films, pairs, materials } from './films.js?v=5';
-import { studies } from './studies.js?v=5';
+import { attachTrace } from './hem.js?v=6';
+import { films, pairs, materials } from './films.js?v=6';
+import { studies } from './studies.js?v=6';
 import { fillTable } from './tables.js?v=2';
-import { splitView, fabricDetail } from './viewer.js?v=5';
-import { work, objects } from './catalog.js?v=5';
+import { splitView, fabricDetail } from './viewer.js?v=6';
+import { work, objects } from './catalog.js?v=6';
 import { results } from './results.js?v=2';
 import { surface } from './fabric.js?v=2';
 
@@ -29,8 +29,8 @@ function garmentCredit(full = true) {
     '<a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener" target="_blank">CC BY 3.0</a>';
   const changes = full
     ? tr(
-        'I adapted the silhouette, rebuilt the topology and added quilting, closures, materials and the simulated swing.',
-        '我根据原衣轮廓重建拓扑，改制袖形、绗缝和拉链，重新制作材质、仿真与渲染。',
+        'I rebuilt the coat, tailored the quilting and closures, and created the hanger, materials, simulation and renders.',
+        '我根据原衣轮廓重建拓扑，改制袖形、绗缝和拉链，制作衣架、材质、仿真与渲染。',
       )
     : tr('The opening shots use a modified coat.', '片头外套经过重新建模、着色和仿真。');
   return `<p class="credit">${author} · ${rights}<br class="only-full" ${full ? '' : 'hidden'}> ${changes}</p>`;
@@ -378,7 +378,8 @@ function orbit(el, item) {
   };
 }
 
-const media = (file) => 'media/' + file + (/^(box|velcro)[.-]/.test(file) ? '?v=2' : '');
+const coatMedia = /^(winter-|motion-reel|pendulum[.]|ziptrack[.]|hanger[.]|(?:chest|collar|side|pocket)-detail[.])/;
+const media = (file) => 'media/' + file + (coatMedia.test(file) ? '?v=6' : /^(box|velcro)[.-]/.test(file) ? '?v=2' : '');
 const ui = { tr, read, number, icon, media, reduced };
 const chapters = [
   [0, 'First fold', '首折'],
