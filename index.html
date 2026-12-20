@@ -27,8 +27,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/mono.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css" />
-    <script type="module" src="js/site.js"></script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script type="module" src="js/site.js?v=2"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -45,6 +45,7 @@
         .views,
         #locale,
         #burger,
+        #watch,
         #cloth {
           display: none;
         }
@@ -61,6 +62,8 @@
   </head>
   <body id="top">
     <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></symbol>
+      <symbol id="shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M9 21v-6H3m12 6v-6h6" /></symbol>
       <symbol id="rise" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
       <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></symbol>
       <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7" /></symbol>
@@ -152,9 +155,16 @@
           <p data-zh="我研究布料仿真与机器人操作，从一枚按扣的开合，到双臂协作折叠一件衣服。">
             I simulate how fabric folds, fastens, and moves in the hands of robots.
           </p>
-          <a class="solid" href="#work"
-            ><span data-zh="浏览项目">Explore work</span><svg><use href="#down" /></svg
-          ></a>
+          <div class="intro-actions">
+            <a class="solid" href="#work"
+              ><span data-zh="浏览项目">Explore work</span><svg><use href="#down" /></svg
+            ></a>
+            <a href="#reel" id="watch" aria-haspopup="dialog"
+              ><span class="watch-mark"
+                ><svg><use href="#play" /></svg></span
+              ><span data-zh="作品短片">Showreel</span><small>00:45</small></a
+            >
+          </div>
         </div>
         <figure class="hero-figure" id="lab">
           <div class="field">
@@ -215,21 +225,20 @@
         </div>
         <div id="projects" class="projects">
           <a href="media/pd.mp4">Progressive Dynamics</a><a href="media/nedo.mp4">NeDO + IPC</a
-          ><a href="https://github.com/happy1041/Binding-of-Mesh">LOD Binding</a
-          ><a href="https://github.com/happy1041/genesis-ipc-shirt-demo">Shirt527</a>
+          ><a href="media/lod.mp4?v=2">LOD Binding</a><a href="media/shirt.mp4">Shirt527</a>
         </div>
       </section>
       <section id="objects">
         <div class="wrap">
           <div class="section-head">
             <h2><span data-zh="交互资产库">Object library</span><sup>05</sup></h2>
-            <p data-zh="选取模型，拖动查看 360° 视角">Select an object to turn it through 360°</p>
+            <p data-zh="回放实验，或切换至 360° 视角">Watch each experiment or rotate the model</p>
           </div>
           <div id="collection"></div>
           <noscript
-            ><a href="media/zipper.webp">Zipper</a> · <a href="media/velcro.webp">Hook &amp; loop</a> ·
-            <a href="media/snap.webp">Snap</a> · <a href="media/box.webp">Snap-fit container</a> ·
-            <a href="media/screw.webp">Screw</a></noscript
+            ><a href="media/bag.mp4">Zipper</a> · <a href="media/velcro.mp4">Hook &amp; loop</a> ·
+            <a href="media/ring.mp4">Snap</a> · <a href="media/box.mp4">Snap-fit container</a> ·
+            <a href="media/thread.mp4">Screw</a></noscript
           >
         </div>
       </section>
@@ -269,7 +278,10 @@
             <svg><use href="#next" /></svg>
           </button>
         </div>
-        <span id="counter"></span>
+        <span id="counter"></span
+        ><button hidden id="return-reel">
+          <svg><use href="#play" /></svg><span data-zh="回短片">Reel</span>
+        </button>
         <button class="round" id="exit" aria-label="Close" autofocus>
           <svg><use href="#close" /></svg>
         </button>

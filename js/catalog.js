@@ -6,8 +6,8 @@ export const work = [
     subtitle: ['Multiresolution cloth simulation', '多分辨率布料仿真'],
     category: ['Physical simulation  /  PD++', '物理仿真  /  PD++'],
     caption: [
-      'A shirt drops into a bowl. L6, zero friction, half-speed replay.',
-      '短袖落盆。L6 层，零摩擦，0.5 倍速回放。',
+      'Slide to compare L6 at μ = 0 and μ = 1. Every second step is shown at half speed.',
+      '拖动分界线比较 L6 的两档摩擦。每两步取一帧，0.5 倍速回放。',
     ],
     lead: [
       'Does a quick preview predict the folds of a much finer simulation? I tested the same falling shirt at four mesh resolutions, with and without friction.',
@@ -34,8 +34,8 @@ export const work = [
     subtitle: ['Neural simulation and contact', '神经仿真与接触处理'],
     category: ['Neural solver  /  Contact', '神经求解器  /  接触'],
     caption: [
-      'NeDO sphere drape. 40,401 vertices, 20 iterations, slowed to 0.30×.',
-      'NeDO 静球落布。40,401 个顶点，20 轮迭代，0.30 倍速回放。',
+      'Drag to compare 5 and 20 iterations per step on the same 40,401-vertex mesh. Every third step, 0.30× speed.',
+      '拖动分界线比较每步 5 轮和 20 轮迭代。两组均为 40,401 个顶点。每 3 步取一帧，0.30 倍速。',
     ],
     lead: [
       'How much speed buys a clean drape? I used the same pretrained NeDO model at four resolutions and checked every saved pose for self-intersections.',
@@ -54,13 +54,6 @@ export const work = [
       'The table shows the NeDO-only drape. Throughput excludes rendering. A saved frame can be clear even if surfaces cross between frames.',
       '表中为 NeDO 单独落布测试，速度不含渲染。保存姿态没有自交，仍可能在相邻帧之间发生穿越。',
     ],
-    extra: [
-      'jaw',
-      'Jaw contact',
-      '夹片接触',
-      'A translating plate with geometric correction. This test measures clearance. Grasp strength remains untested.',
-      '平移夹片与局部几何修正。测试衡量间隙与穿越，未测抓持力。',
-    ],
     links: [['NeDO by Zhou et al.', 'NeDO 原项目 · Zhou 等', 'https://zhoujingyu.com/nedo/']],
   },
   {
@@ -69,16 +62,16 @@ export const work = [
     subtitle: ['Motion transfer across meshes', '高低模运动传递'],
     category: ['Geometry processing  /  Binding of Mesh', '几何处理  /  Binding of Mesh'],
     caption: [
-      'VORAN jacket. Simulated coarse mesh at left, transferred detailed mesh at right.',
-      'VORAN 羽绒服。左侧为低模仿真，右侧为运动传递后的高模。',
+      'Drag over the VORAN jacket to compare the 42,779-triangle driver with the textured 3,317,816-triangle surface.',
+      '拖动分界线对照 VORAN 的 42,779 面驱动网格和 3,317,816 面原贴图高模。',
     ],
     lead: [
-      'A jacket has millions of tiny details. I built a tool to simulate the motion once on a lightweight mesh and carry it across to the detailed surface.',
-      '一件羽绒服有上百万个细节点。我做了一个工具，让低模只需仿真一次，就能把整段运动传递到高模表面。',
+      'Can one lightweight simulation carry the seams, quilting and zippers of a detailed jacket?',
+      '只模拟轻量网格，能否让绗缝、拼接和拉链跟着衣身一起运动？',
     ],
     text: [
-      'The C++ binding step establishes a fixed surface map between garments with different topology. A NumPy evaluator then reconstructs each frame. I compared all 73 frames with Blender Surface Deform on the same VORAN sequence.',
-      'C++ 绑定阶段在拓扑不同的两套服装网格间建立固定表面映射，随后用 NumPy 逐帧重建高模。我用同一段 VORAN 轨迹，对照了 Blender Surface Deform 的 73 帧输出。',
+      'I adapted Blender’s Surface Deform binding in C++ and reconstructed each frame with NumPy. The jacket keeps the UVs and original materials of the detailed mesh. I checked all 73 frames against Blender.',
+      '我把 Blender Surface Deform 的绑定流程移植到独立 C++ 工具，用 NumPy 逐帧重建高模，保留原 UV 与面料贴图。用同一段 VORAN 运动，逐帧对照了 Blender 的 73 帧输出。',
     ],
     stats: [
       ['21,330', 'Input vertices', '低模顶点'],
@@ -131,8 +124,8 @@ export const work = [
 export const objects = [
   {
     id: 'zipper',
-    title: ['Travel bag', '拉链旅行包'],
-    category: ['Zipper  /  Flexible opening', '拉链  /  柔性开口'],
+    title: ['Zippered bags', '拉链包'],
+    category: ['Zipper  /  Flexible openings', '拉链  /  柔性开口'],
     lead: [
       'Opening a zipper and making room for an object are two different actions.',
       '解开拉链和撑开包口，是两个不同的动作。',

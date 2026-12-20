@@ -1,6 +1,10 @@
-import { work, objects } from './catalog.js';
-import { results } from './results.js';
-import { surface } from './fabric.js';
+import { films, pairs } from './films.js?v=2';
+import { studies } from './studies.js?v=2';
+import { fillTable } from './tables.js?v=2';
+import { splitView, fabricDetail } from './viewer.js?v=2';
+import { work, objects } from './catalog.js?v=2';
+import { results } from './results.js?v=2';
+import { surface } from './fabric.js?v=2';
 
 const $ = (s, root = document) => root.querySelector(s);
 const all = (s, root = document) => [...root.querySelectorAll(s)];
@@ -51,7 +55,7 @@ function startLab() {
       (el, i) =>
         (el.onclick = () => {
           mark(modes, el);
-          $('#still').src = 'media/' + ['cloth', 'mesh', 'points'][i] + '.webp';
+          $('#still').src = media(['cloth', 'mesh', 'points'][i] + '.webp');
         }),
     );
     return;
@@ -204,7 +208,7 @@ function gallery() {
     .map(
       (item, i) => `
   <a class="card" href="#${item.id}" aria-haspopup="dialog">
-   <div class="cover"><img src="media/${item.id}-small.webp" srcset="media/${item.id}-small.webp 840w,media/${item.id}.webp 1440w" sizes="(max-width:740px) 88vw,43vw" loading="${i < 2 ? 'eager' : 'lazy'}" alt=""><span class="id">/ ${two(i + 1)}</span></div>
+   <div class="cover"><img src="${media(item.id + '-small.webp')}" srcset="${media(item.id + '-small.webp')} ${i === 2 ? 864 : 840}w,${media(item.id + '.webp')} ${[1600, 1600, 1800, 1440][i]}w" sizes="(max-width:740px) 88vw,43vw" loading="${i < 2 ? 'eager' : 'lazy'}" alt=""><span class="id">/ ${two(i + 1)}</span><span class="view-count">${icon('play')}${films[item.id].length} ${tr('scenes', '组画面')}</span></div>
    <div class="card-meta"><div><h3>${item.title}</h3><p>${read(item.subtitle)}</p></div><span class="round">${icon('rise')}</span></div>
   </a>`,
     )
@@ -213,7 +217,7 @@ function gallery() {
     .map(
       (item) => `
   <a class="obj" href="#${item.id}" aria-haspopup="dialog">
-   <div class="poster"><img src="media/${item.id}-small.webp" loading="lazy" alt=""><span class="orbit-icon">${icon('orbit')}360°</span></div>
+   <div class="poster"><img src="${media(item.id + '-small.webp')}" loading="lazy" alt=""><span class="orbit-icon">${icon('orbit')}360°</span></div>
    <h3>${read(item.title)} ${icon('rise')}</h3>
   </a>`,
     )
@@ -262,8 +266,16 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('#burger')) menu(false);
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') menu(false);
+  if (e.key === 'Escape') {
+    menu(false);
+    if (modal.open && modal.classList.contains('inspect-mode')) {
+      e.preventDefault();
+      $('.expand', modal).click();
+      return;
+    }
+  }
   if (!modal.open || e.target.closest('video,input,.turn')) return;
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowRight') swap(1);
   if (e.key === 'ArrowLeft') swap(-1);
 });
@@ -343,7 +355,7 @@ function orbit(el, item) {
       $('.turn-caption', el).hidden = true;
     }
   };
-  img.src = `media/${item.id}-orbit.webp`;
+  img.src = media(item.id + '-orbit.webp');
   return () => {
     stop = true;
     update(false);
@@ -352,79 +364,141 @@ function orbit(el, item) {
   };
 }
 
-function display(el, item) {
-  const object = objects.includes(item);
-  const tabs = object
-    ? [
-        [tr('360° view', '360° 视图'), 'spin'],
-        [tr('Experiment', '实验回放'), item.id],
-      ]
-    : item.extra
-      ? [
-          [tr('Sphere drape', '静球落布'), item.id],
-          [tr(item.extra[1], item.extra[2]), item.extra[0]],
-        ]
-      : [[item.title, item.id]];
-  const choice = tabs.length > 1;
-  el.innerHTML =
-    (choice
-      ? `<div class="mode-tabs">${tabs.map(([name]) => `<button>${name}</button>`).join('')}</div>`
-      : '') + '<div class="panel"></div>';
+const media = (file) => 'media/' + file + (/^(lod|box|velcro)[.-]/.test(file) ? '?v=2' : '');
+const ui = { tr, read, number, icon, media, reduced };
+const chapters = [
+  [0, 'First fold', '首折'],
+  [740, 'Pull', '回拉'],
+  [1136, 'Second fold', '第二折'],
+  [1940, 'Right', '右折'],
+  [2615, 'Left', '左折'],
+  [3293, 'Sweep', '扫平'],
+  [3593, 'Press', '压平'],
+];
+function stream(panel, film, caption) {
+  const id = film.id,
+    src = media(id + '.mp4');
+  const loop = !['shirt', 'snap', 'zipper', 'box', 'screw', 'jaw', 'transfer', 'four-levels'].includes(id);
+  panel.innerHTML = `<div class="player" data-clip="${id}">
+  <video src="${src}" poster="${media(film.poster + '.webp')}" controls playsinline muted preload="metadata" aria-label="${caption}" ${loop ? 'loop' : ''}></video>
+  </div><a hidden class="no-film" href="${src}" target="_blank" rel="noopener">${tr('Open video', '直接打开视频')} ${icon('rise')}</a>`;
+  const v = $('video', panel);
+  v.onerror = () => $('.no-film', panel)?.removeAttribute('hidden');
+  if (id === 'shirt') {
+    panel.insertAdjacentHTML(
+      'beforeend',
+      `<div class="timings">${chapters.map((s) => `<button>${tr(s[1], s[2])}</button>`).join('')}</div>`,
+    );
+    const btn = all('.timings button', panel);
+    btn.forEach(
+      (b, k) =>
+        (b.onclick = () => {
+          v.currentTime = chapters[k][0] / 60;
+          v.play().catch(() => {});
+        }),
+    );
+    v.ontimeupdate = () =>
+      mark(btn, btn[chapters.filter((s) => s[0] <= v.currentTime * 60 + 0.1).length - 1]);
+    mark(btn, btn[0]);
+  }
+  if (!reduced.matches) v.play().catch(() => {});
+  return () => {
+    v.ontimeupdate = v.onerror = null;
+    v.pause();
+    v.removeAttribute('src');
+    v.load();
+  };
+}
+function revolve(panel, item) {
+  const rot = tr('Drag to rotate', '拖动旋转');
+  panel.innerHTML = `<div class="turn" tabindex="0" role="group" aria-label="${rot}">
+    <img alt="${read(item.title)}" src="${media(item.id + '.webp')}"><canvas width="640" height="512" hidden></canvas>
+    <span class="turn-caption">${icon('orbit')}${rot}</span>
+  </div>
+  <div class="orbit-controls"><button disabled class="round" aria-label="${tr('Auto rotate', '自动旋转')}">${icon('play')}</button><input disabled aria-label="${tr('Viewing angle', '观察角度')}" type="range" min="0" max="35" value="0"><output>0°</output></div>`;
+  return orbit(panel, item);
+}
+function panelAddress(item, film) {
+  return '#' + item.id + (film === films[item.id][0] ? '' : '/' + film.id);
+}
+function display(el, item, view) {
+  const tabs = films[item.id];
+  el.innerHTML = `<div class="mode-tabs" role="group" aria-label="${tr('Gallery', '实验与视图')}" style="--count:${tabs.length}">${tabs
+    .map(
+      (t) => `
+    <button data-view-id="${t.id}"><span><img alt="" src="${media(t.poster + '.webp')}"></span>${read(t.label)}</button>`,
+    )
+    .join('')}
+    </div><div class="panel"></div><div aria-live="polite" class="media-caption"></div>`;
   const buttons = all('.mode-tabs button', el),
     panel = $('.panel', el);
-  let clear = () => {};
-  function choose(i, byUser = false) {
+  let clear = () => {},
+    current = '';
+  function choose(i, user = false) {
+    const film = tabs[i];
+    if (current === film.id) return;
     clear();
+    current = film.id;
+    if (user) history.replaceState(history.state, '', panelAddress(item, film));
     mark(buttons, buttons[i]);
-    const clip = tabs[i][1];
-    if (clip === 'spin') {
-      const rot = tr('Drag to rotate', '拖动旋转');
-      panel.innerHTML = `<div class="turn" tabindex="0" role="group" aria-label="${rot}">
-    <img alt="${read(item.title)}" src="media/${item.id}.webp"><canvas width="640" height="512" hidden></canvas>
-    <span class="turn-caption">${icon('orbit')}${rot}</span></div>
-    <div class="orbit-controls"><button disabled class="round" aria-label="${tr('Auto rotate', '自动旋转')}">${icon('play')}</button><input disabled aria-label="${tr('Viewing angle', '观察角度')}" type="range" min="0" max="35" value="0"><output>0°</output></div>`;
-      clear = orbit(panel, item);
-      return;
+    // A new chapter can be shorter than the previous one. Keep it in view on a phone.
+    const oldTop = el.getBoundingClientRect().top;
+    if (user && matchMedia('(min-width:1001px)').matches) modal.scrollTop = 0;
+    describe(item, film);
+    panel.replaceChildren();
+    panel.dataset.current = film.id;
+    const caption =
+      film.id === 'spin'
+        ? tr('Drag the model or use the arrow keys to rotate.', '拖动模型或用方向键旋转。')
+        : read(film.caption || item.caption);
+    $('.media-caption', el).textContent = caption;
+    if (film.id === 'spin') clear = revolve(panel, item);
+    else if (film.id === 'detail') clear = fabricDetail(panel, caption, ui);
+    else if (pairs[film.id]) clear = splitView(panel, film.id, pairs[film.id], caption, ui);
+    else clear = stream(panel, film, caption);
+    if (user && matchMedia('(max-width:1000px)').matches) {
+      const target = Math.max($('.dialog-head').getBoundingClientRect().bottom + 8, oldTop);
+      modal.scrollTop += el.getBoundingClientRect().top - target;
     }
-    const caption = clip === 'jaw' ? tr(item.extra[3], item.extra[4]) : read(item.caption);
-    const segments = [
-      [0, 'First fold', '首折'],
-      [740, 'Pull', '回拉'],
-      [1136, 'Second fold', '第二折'],
-      [1940, 'Right', '右侧折叠'],
-      [2615, 'Left', '左侧折叠'],
-      [3293, 'Sweep', '扫平'],
-      [3593, 'Press', '压平'],
-    ];
-    panel.innerHTML =
-      `<div class="player" data-clip="${clip}"><video src="media/${clip}.mp4" ${!object && clip !== 'jaw' ? 'poster="media/' + item.id + '.webp"' : ''} controls playsinline muted preload="metadata" aria-label="${caption}" ${['shirt', 'snap', 'zipper', 'box', 'screw', 'jaw'].includes(clip) ? '' : 'loop'}></video></div><div class="media-caption">${caption}</div>` +
-      (clip === 'shirt'
-        ? `<div class="timings">${segments.map((s) => `<button>${tr(s[1], s[2])}</button>`).join('')}</div>`
-        : '');
-    const v = $('video', panel);
-    if (clip === 'shirt') {
-      const b = all('.timings button', panel);
-      b.forEach(
-        (btn, j) =>
-          (btn.onclick = () => {
-            v.currentTime = segments[j][0] / 60;
-            v.play().catch(() => {});
-          }),
-      );
-      v.ontimeupdate = () => mark(b, b[segments.filter((s) => s[0] <= v.currentTime * 60 + 0.1).length - 1]);
-      mark(b, b[0]);
-    }
-    if (!reduced.matches || byUser) v.play().catch(() => {});
-    clear = () => {
-      v.pause();
-      v.removeAttribute('src');
-      v.load();
-    };
+    document.title = read(film.label) + ' · ' + read(item.title) + ' — Junyu Zhong';
   }
-  buttons.forEach((b, i) => (b.onclick = () => choose(i, true)));
-  choose(0);
+  buttons.forEach((btn, i) => (btn.onclick = () => choose(i, true)));
+  choose(
+    Math.max(
+      0,
+      tabs.findIndex((f) => f.id === view),
+    ),
+  );
   return () => clear();
 }
+function describe(item, film) {
+  const alt = studies[film.study];
+  const trial = alt || item;
+  $('.titleblock .lead', modal).textContent = read(trial.lead);
+  const stats = trial.stats
+    .map(([x, en, cn]) => `<div class="metric"><dt>${tr(en, cn)}</dt><dd>${x}</dd></div>`)
+    .join('');
+  const links = (item.links || [])
+    .map(
+      ([en, cn, url]) =>
+        `<a href="${url}" target="_blank" rel="noopener" class="text-link">${tr(en, cn)}${icon('rise')}</a>`,
+    )
+    .join('');
+  const key = alt ? trial.table : ['pd', 'nedo'].includes(item.id) ? item.id : null;
+  const notes = $('.notes', modal);
+  notes.innerHTML =
+    `<dl class="metrics">${stats}</dl>
+    <p class="body-copy">${read(trial.text)}</p>` +
+    (!alt ? graph(item) : '') +
+    (key
+      ? '<div class="data-block"></div>'
+      : trial.note
+        ? `<p class="body-copy">${read(trial.note)}</p>`
+        : '') +
+    (links ? `<div class="inline-links">${links}</div>` : '');
+  if (key) fillTable($('.data-block', notes), key, read(trial.note), ui);
+}
+
 function graph(item) {
   if (item.id !== 'snap') return '';
   const path = results.force
@@ -432,48 +506,99 @@ function graph(item) {
     .join('');
   return `<div class="data-block"><h3>${tr('Axial drive force', '轴向驱动力')}</h3><svg viewBox="0 0 1040 240" preserveAspectRatio="none" class="curve" role="img" aria-label="${tr('Force as the ring opens and closes', '环簧开合过程中的驱动力')}"><path d="M0 120H1040" stroke="#c0c3c9" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="${path}" fill="none" stroke="var(--blue)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="series-caption"><span>0 s</span><span>${tr('Force', '力')} / N &nbsp; [−3, 3]</span><span>5.2 s</span></div></div>`;
 }
-function table(item, container) {
-  const pd = item.id === 'pd';
-  const options = pd
-    ? [
-        [1, 24],
-        [26, 32],
-        [1, 45],
-        [46, 90],
-        [1, 90],
-        [1, 300],
-      ]
-    : [5, 20];
-  const head = pd
-    ? [tr('Projection', '回投'), 'μ = 0', 'μ = 1']
-    : [tr('Vertices', '顶点数'), tr('Steps / s', '步 / 秒'), tr('Self-hit frames', '自交帧')];
-  container.innerHTML = `<h3>${pd ? tr('Cross-level RMS · mm', '跨层 RMS · mm') : tr('Speed & self-intersections', '速度与自交')}</h3><div class="picker">${options.map((v) => `<button>${pd ? tr('Steps ', '第 ') + v.join('–') + tr('', ' 步') : v + tr(' iterations', ' 轮迭代')}</button>`).join('')}</div><table><thead><tr>${head.map((k) => `<th>${k}</th>`).join('')}</tr></thead><tbody aria-live="polite"></tbody></table><p>${read(item.note)}</p>`;
-  const buttons = all('button', container);
-  const render = (i) => {
-    mark(buttons, buttons[i]);
-    const vals = pd
-      ? results.pd
-          .filter(([, , l, h, mu]) => l === options[i][0] && h === options[i][1] && !mu)
-          .map(([a, b, l, h, , v]) => [
-            `L${a} → L${b}`,
-            v.toFixed(3),
-            results.pd
-              .find((t) => t[0] === a && t[1] === b && t[2] === l && t[3] === h && t[4] === 1)[5]
-              .toFixed(3),
-          ])
-      : results.nedo
-          .filter((r) => r[1] === options[i])
-          .map((r) => [number(r[0]), r[2].toFixed(1), r[3] + ' / 451']);
-    $('tbody', container).innerHTML = vals
-      .map((row) => `<tr>${row.map((v) => `<td>${v}</td>`).join('')}</tr>`)
-      .join('');
-  };
-  buttons.forEach((b, i) => (b.onclick = () => render(i)));
-  render(options.length - 1);
-}
 
-function show(item) {
-  if (article === item && modal.open) return;
+const shots = [
+  'lod',
+  'swing',
+  'gust',
+  'bowl',
+  'slip',
+  'sphere',
+  'twin',
+  'hem',
+  'shirt',
+  'bag',
+  'pouch',
+  'velcro',
+  'ring',
+  'box',
+  'thread',
+].map((id) => {
+  const item = data.find((it) => films[it.id].some((v) => v.id === id));
+  return [item, films[item.id].find((v) => v.id === id)];
+});
+let moveReel;
+function showReel() {
+  if (modal.open && modal.classList.contains('reel')) return;
+  dispose();
+  article = null;
+  restoreTarget = $('#watch');
+  modal.classList.add('reel');
+  document.title = tr('Showreel', '作品短片') + ' — Junyu Zhong';
+  const small = matchMedia('(max-width:740px)').matches || navigator.connection?.saveData;
+  const src = media(small ? 'reel-mobile.mp4' : 'reel.mp4');
+  $('#sheet').innerHTML =
+    `<h2 id="detail-title" class="sr-only">${tr('Simulation showreel', '仿真作品短片')}</h2>
+    <video src="${src}" controls playsinline muted poster="${media('lod.webp')}" aria-label="${tr('Showreel of 15 simulation studies', '15 个仿真镜头剪辑')}"></video>
+    <div class="reel-track">${shots.map(([it, f], i) => `<button aria-label="${two(i + 1)} · ${read(it.title)} · ${read(f.label)}"></button>`).join('')}</div>
+    <div class="reel-bar"><div><span class="eyebrow"></span><h3></h3></div>
+    <a id="inspect" class="text-link" href="#lod">${tr('Open study', '进入实验')}${icon('rise')}</a></div>`;
+  const v = $('#sheet video'),
+    link = $('#inspect'),
+    dots = all('.reel-track button');
+  const index = () => Math.min(shots.length - 1, Math.floor(v.currentTime / 3));
+  let active = -1;
+  const paint = (i) => {
+    if (i === active) return;
+    active = i;
+    const [it, view] = shots[i];
+    $('#counter').textContent = tr('Showreel', '作品短片') + '   ' + two(i + 1) + ' / ' + two(shots.length);
+    $('.reel-bar .eyebrow').textContent = read(it.title);
+    $('.reel-bar h3').textContent = read(view.label);
+    link.href = panelAddress(it, view);
+    link.setAttribute(
+      'aria-label',
+      tr('Open study', '进入实验') + ' · ' + read(it.title) + ' · ' + read(view.label),
+    );
+    mark(dots, dots[i]);
+  };
+  function seek(i) {
+    v.currentTime = i * 3;
+    paint(i);
+  }
+  dots.forEach((b, i) => (b.onclick = () => seek(i)));
+  moveReel = (step) => seek((index() + step + shots.length) % shots.length);
+  v.ontimeupdate = () => paint(index());
+  v.onseeked = () => paint(index());
+  link.onclick = (e) => {
+    if (e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
+    e.preventDefault();
+    paint(index());
+    history.replaceState({ ...history.state, shot: index() }, '', link.hash);
+    route();
+  };
+  v.onerror = () => {
+    $('.reel-track').innerHTML =
+      `<a class="no-film" href="${media('reel.mp4')}">${tr('Open the film', '打开短片')}</a>`;
+  };
+  const from = history.state?.shot;
+  if (Number.isInteger(from) && shots[from]) seek(from);
+  else paint(0);
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+  if (!reduced.matches || history.state?.fromPortfolio) v.play().catch(() => {});
+  dispose = () => {
+    v.onseeked = v.ontimeupdate = v.onerror = null;
+    v.pause();
+    v.removeAttribute('src');
+    v.load();
+    moveReel = null;
+    modal.classList.remove('reel');
+  };
+}
+function show(item, view) {
+  const selected = films[item.id].find((v) => v.id === view) || films[item.id][0];
+  if (article === item && modal.open && $('.panel')?.dataset.current === selected.id) return;
   dispose();
   const group = work.includes(item) ? work : objects;
   article = item;
@@ -484,38 +609,18 @@ function show(item) {
     two(group.indexOf(item) + 1) +
     ' / ' +
     two(group.length);
-  const stats = item.stats
-    .map(([n, en, cn]) => `<div class="metric"><dt>${tr(en, cn)}</dt><dd>${n}</dd></div>`)
-    .join('');
-  const links = (item.links || [])
-    .map(
-      ([en, cn, url]) =>
-        `<a href="${url}" target="_blank" rel="noopener" class="text-link">${tr(en, cn)}${icon('rise')}</a>`,
-    )
-    .join('');
-  const charted = ['pd', 'nedo'].includes(item.id);
-  $('#sheet').innerHTML =
-    `<div class="titleblock"><div class="eyebrow"><span class="signal"></span>${read(item.category)}</div>
-  <h2 id="detail-title">${read(item.title)}</h2><p class="lead">${read(item.lead)}</p>
-  </div><div class="visual"></div><div class="notes"><dl class="metrics">${stats}</dl>
-  <p class="body-copy">${read(item.text)}</p>` +
-    graph(item) +
-    (charted
-      ? '<div class="data-block"></div>'
-      : item.note
-        ? `<p class="body-copy">${read(item.note)}</p>`
-        : '') +
-    (links ? `<div class="inline-links">${links}</div>` : '') +
-    '</div>';
-  if (charted) table(item, $('.data-block', modal));
+  $('#sheet').innerHTML = `<div class="titleblock">
+    <div class="eyebrow"><span class="signal"></span>${read(item.category)}</div><h2 id="detail-title">${read(item.title)}</h2><p class="lead"></p></div>
+    <div class="visual"></div><div class="notes"></div>`;
   if (!modal.open) modal.showModal();
-  dispose = display($('.visual', modal), item);
+  dispose = display($('.visual', modal), item, selected.id);
   modal.scrollTop = 0;
-  document.title = read(item.title) + ' — Junyu Zhong';
 }
 function route() {
-  const it = data.find((x) => '#' + x.id === location.hash);
-  if (it) show(it);
+  const [id, view] = location.hash.slice(1).split('/');
+  const it = data.find((x) => x.id === id);
+  if (id === 'reel') showReel();
+  else if (it) show(it, view);
   else if (modal.open) {
     dispose();
     dispose = () => {};
@@ -526,8 +631,10 @@ function route() {
     restoreTarget?.focus({ preventScroll: true });
     player?.resume();
   }
+  $('#return-reel').hidden = !(it && Number.isInteger(history.state?.shot));
 }
 function swap(direction) {
+  if (moveReel) return moveReel(direction);
   const group = work.includes(article) ? work : objects;
   const it = group[(group.indexOf(article) + direction + group.length) % group.length];
   history.replaceState(history.state, '', '#' + it.id);
@@ -536,17 +643,27 @@ function swap(direction) {
 function close() {
   if (history.state?.fromPortfolio) history.back();
   else {
-    const section = work.includes(article) ? '#work' : '#objects';
+    const section = article ? (work.includes(article) ? '#work' : '#objects') : '#top';
     history.replaceState(null, '', section);
     route();
     $(section).scrollIntoView({ behavior: 'instant' });
   }
 }
+$('#return-reel').onclick = () => {
+  history.replaceState(history.state, '', '#reel');
+  route();
+  $('#exit').focus({ preventScroll: true });
+};
+
 $('#exit').onclick = close;
 $('#previous').onclick = () => swap(-1);
 $('#following').onclick = () => swap(1);
 modal.addEventListener('cancel', (e) => {
   e.preventDefault();
+  if (modal.classList.contains('inspect-mode')) {
+    $('.expand', modal).click();
+    return;
+  }
   close();
 });
 modal.addEventListener('click', (e) => {
@@ -556,7 +673,7 @@ modal.addEventListener('click', (e) => {
   }
 });
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('a.card,a.obj');
+  const a = e.target.closest('a.card,a.obj,#watch');
   if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
   e.preventDefault();
   history.pushState({ fromPortfolio: true }, '', a.hash);
