@@ -6,11 +6,11 @@ export function splitView(el, id, pair, caption, ui) {
   const mixLabel = tr('Drag to compare', '拖动分界线对照');
   const timeLabel = tr('Choose a sample', '选择采样帧');
   const modes = [a, tr('Split', '对照'), b, tr('Both', '并排')];
-  const url = media(id + '.mp4');
+  const url = media((pair.track || id) + '.mp4');
   const width = ratio === 1 ? 1024 : 1020,
     height = width / ratio;
   el.innerHTML = `
-    <div class="comparison" data-clip="${id}">
+    <div class="comparison${ratio === 1 ? ' garment' : ''}" data-clip="${id}">
       <div class="wipe" style="--aspect:${ratio}">
         <video muted playsinline loop preload="metadata" aria-hidden="true" tabindex="-1"></video>
         <img src="${media(right + '.webp')}" alt="">
@@ -196,18 +196,15 @@ export function splitView(el, id, pair, caption, ui) {
   };
 }
 
-export function fabricDetail(el, caption, ui) {
+export function fabricDetail(el, caption, ui, asset) {
   const { tr, media, icon } = ui;
-  const file = media('voran-detail.webp');
+  const file = media(asset + '-detail.webp');
   const again = tr('Reset zoom', '还原'),
     closer = tr('Zoom in', '放大');
   el.innerHTML = `<button class="macro" aria-label="${closer}" aria-pressed="false">
     <img draggable="false" alt="${caption}" src="${file}" width="2040" height="1360">
     <span>${icon('plus')}<small>${closer}</small></span>
-   </button><div class="zoom-options">
-    <span>${tr('Tap a detail to magnify', '点击要放大的位置')}</span>
-    <a class="source-link" href="${file}" target="_blank" rel="noopener">2040 × 1360 ${icon('rise')}</a>
-   </div>`;
+   </button>`;
   const btn = el.querySelector('button'),
     photo = el.querySelector('img');
   let x = 50,

@@ -1,8 +1,8 @@
-import { films, pairs } from './films.js?v=2';
-import { studies } from './studies.js?v=2';
+import { films, pairs, materials } from './films.js?v=3';
+import { studies } from './studies.js?v=3';
 import { fillTable } from './tables.js?v=2';
-import { splitView, fabricDetail } from './viewer.js?v=2';
-import { work, objects } from './catalog.js?v=2';
+import { splitView, fabricDetail } from './viewer.js?v=3';
+import { work, objects } from './catalog.js?v=3';
 import { results } from './results.js?v=2';
 import { surface } from './fabric.js?v=2';
 
@@ -421,6 +421,40 @@ function revolve(panel, item) {
 function panelAddress(item, film) {
   return '#' + item.id + (film === films[item.id][0] ? '' : '/' + film.id);
 }
+
+function selectedMaterial() {
+  const requested = location.hash.split('/')[2];
+  return materials.find((m) => m.id === requested) || materials[0];
+}
+function materialPanel(panel, item, film, info) {
+  panel.innerHTML = `<div class="macro-host"></div>
+  <div class="material-controls"><div class="slices" role="group" aria-label="${tr('Garment', '服装')}">
+    ${materials.map((m) => `<button data-asset="${m.id}">${read(m.name)}</button>`).join('')}
+  </div><a class="source-link" target="_blank" rel="noopener">${tr('Open image', '查看大图')}${icon('rise')}</a></div>`;
+  const host = $('.macro-host', panel),
+    buttons = all('[data-asset]', panel);
+  function open(m, user = false) {
+    if (user)
+      history.replaceState(
+        history.state,
+        '',
+        panelAddress(item, film) + (m.id === 'voran' ? '' : '/' + m.id),
+      );
+    panel.dataset.material = m.id;
+    describe(item, { ...film, study: m.study });
+    const caption = read(m.caption);
+    info.textContent = caption;
+    fabricDetail(host, caption, ui, m.id);
+    $('.material-controls .source-link', panel).href = media(m.id + '-detail.webp');
+    mark(buttons, buttons[materials.indexOf(m)]);
+  }
+  buttons.forEach((btn, j) => (btn.onclick = () => open(materials[j], true)));
+  open(selectedMaterial());
+  return () => {
+    delete panel.dataset.material;
+  };
+}
+
 function display(el, item, view) {
   const tabs = films[item.id];
   el.innerHTML = `<div class="mode-tabs" role="group" aria-label="${tr('Gallery', '实验与视图')}" style="--count:${tabs.length}">${tabs
@@ -437,14 +471,15 @@ function display(el, item, view) {
   function choose(i, user = false) {
     const film = tabs[i];
     if (current === film.id) return;
+    const asset = film.id === 'detail' && ['puma', 'lilac'].includes(current) ? '/' + current : '';
     clear();
     current = film.id;
-    if (user) history.replaceState(history.state, '', panelAddress(item, film));
+    if (user) history.replaceState(history.state, '', panelAddress(item, film) + asset);
     mark(buttons, buttons[i]);
     // A new chapter can be shorter than the previous one. Keep it in view on a phone.
     const oldTop = el.getBoundingClientRect().top;
     if (user && matchMedia('(min-width:1001px)').matches) modal.scrollTop = 0;
-    describe(item, film);
+    if (film.id !== 'detail') describe(item, film);
     panel.replaceChildren();
     panel.dataset.current = film.id;
     const caption =
@@ -453,7 +488,7 @@ function display(el, item, view) {
         : read(film.caption || item.caption);
     $('.media-caption', el).textContent = caption;
     if (film.id === 'spin') clear = revolve(panel, item);
-    else if (film.id === 'detail') clear = fabricDetail(panel, caption, ui);
+    else if (film.id === 'detail') clear = materialPanel(panel, item, film, $('.media-caption', el));
     else if (pairs[film.id]) clear = splitView(panel, film.id, pairs[film.id], caption, ui);
     else clear = stream(panel, film, caption);
     if (user && matchMedia('(max-width:1000px)').matches) {
@@ -496,6 +531,16 @@ function describe(item, film) {
         ? `<p class="body-copy">${read(trial.note)}</p>`
         : '') +
     (links ? `<div class="inline-links">${links}</div>` : '');
+  if (['puma', 'lilac'].includes(film.id)) {
+    const links = $('.inline-links', notes);
+    const original = document.createElement('a');
+    original.className = 'text-link';
+    original.href = media(film.id + '.mp4');
+    original.rel = 'noopener';
+    original.target = '_blank';
+    original.innerHTML = tr('Original studio take', '原机位回放') + icon('rise');
+    links.prepend(original);
+  }
   if (key) fillTable($('.data-block', notes), key, read(trial.note), ui);
 }
 
@@ -598,7 +643,13 @@ function showReel() {
 }
 function show(item, view) {
   const selected = films[item.id].find((v) => v.id === view) || films[item.id][0];
-  if (article === item && modal.open && $('.panel')?.dataset.current === selected.id) return;
+  if (
+    article === item &&
+    modal.open &&
+    $('.panel')?.dataset.current === selected.id &&
+    (selected.id !== 'detail' || $('.panel').dataset.material === selectedMaterial().id)
+  )
+    return;
   dispose();
   const group = work.includes(item) ? work : objects;
   article = item;

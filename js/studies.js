@@ -159,6 +159,44 @@ export const studies = {
       '标注的分辨率对应原始贴图。这里展示的是打光后的局部渲染图。',
     ],
   },
+  teeMaterial: {
+    lead: [
+      'The chest print shares the fabric’s UV map. Its shape changes as the shirt gathers below the collar.',
+      '胸前印花与衣身共用 UV。布料在领口下方聚拢时，图案随之变形。',
+    ],
+    stats: [
+      ['8K', 'Base color', '基础色'],
+      ['4K', 'Normals', '法线'],
+      ['4K', 'Roughness / metal', '粗糙度与金属度'],
+    ],
+    text: [
+      'The base color carries the red and black print. The normal map adds small changes in shading around the seams. I used the original channels from the T-shirt’s render scene.',
+      '红黑印花来自基础色贴图，法线贴图补充了缝线附近的细微明暗变化。三张贴图均取自原短袖渲染工程。',
+    ],
+    note: [
+      'The material is displayed on the transferred surface. Its original color map measures 8,192 × 8,192 pixels.',
+      '这里显示的是运动传递后表面的渲染图。原始色彩图为 8,192 × 8,192 像素。',
+    ],
+  },
+  pufferMaterial: {
+    lead: [
+      'The waist gathers around the drawcord. Small fittings catch highlights against the quilted shell.',
+      '腰绳周围的褶皱收向绳扣，局部高光勾出塑料件和面料的边界。',
+    ],
+    stats: [
+      ['4K', 'Base color', '基础色'],
+      ['4K', 'Normals', '法线'],
+      ['2K', 'Roughness / metal', '粗糙度与金属度'],
+    ],
+    text: [
+      'This jacket uses a 4K color texture and a separate 4K normal map. A 2K image stores roughness in its green channel and metalness in blue.',
+      '这件羽绒服使用 4K 色彩图和单独的 4K 法线图。另一张 2K 贴图的绿色通道记录粗糙度，蓝色通道记录金属度。',
+    ],
+    note: [
+      'The drawcord and its fittings are carried by the garment surface. Their motion is part of the visual transfer.',
+      '绳扣和腰绳跟随服装表面运动。画面展示它们随高模进行的视觉传递。',
+    ],
+  },
   long: {
     lead: [
       'What happens to the jacket after the first few swings?',
@@ -203,6 +241,10 @@ export const studies = {
     text: [
       'I pinned 34 vertices around the shoulders and released the jacket under gravity. The render carries the motion to a separate surface with the original lilac fabric.',
       '在肩部固定 34 个顶点后让羽绒服在重力下摆动。运动传递到另一套表面，显示原有的淡紫色面料。',
+    ],
+    note: [
+      'This archived mesh has capped openings at the collar and hem. You can see the lower cap as the jacket swings forward.',
+      '这版源资产在领口和下摆处有封片。衣服向前摆起时，可以看到下摆底面。',
     ],
   },
   hang: {

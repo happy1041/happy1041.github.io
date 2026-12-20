@@ -85,8 +85,8 @@ export const work = [
     links: [
       ['Source on GitHub', 'GitHub 源码', 'https://github.com/happy1041/Binding-of-Mesh'],
       [
-        'Validation data',
-        '验证数据',
+        'VORAN validation',
+        'VORAN 验证数据',
         'https://github.com/happy1041/Binding-of-Mesh/tree/verify/verification',
       ],
     ],

@@ -13,6 +13,8 @@ A bilingual portfolio of cloth simulation, geometry processing and robot manipul
 | [LOD Binding](https://happy1041.github.io/#lod) | [VORAN](https://happy1041.github.io/#lod) · [Material detail](https://happy1041.github.io/#lod/detail) · [Long take](https://happy1041.github.io/#lod/voran20) · [T-shirt](https://happy1041.github.io/#lod/puma) · [Puffer](https://happy1041.github.io/#lod/lilac) · [Swing](https://happy1041.github.io/#lod/swing) · [Gust](https://happy1041.github.io/#lod/gust) | The [Blender Surface Deform validation](https://github.com/happy1041/Binding-of-Mesh/tree/verify/verification) applies to the 73-frame VORAN test alone. The detailed surface keeps its original UVs, color, normals and packed material channels. [Binding of Mesh source](https://github.com/happy1041/Binding-of-Mesh) |
 | [Shirt527](https://happy1041.github.io/#shirt) | [Seven stages](https://happy1041.github.io/#shirt) · [Hem tracking](https://happy1041.github.io/#shirt/hem) · [Method comparison](https://happy1041.github.io/#shirt/fold-test) · [Four levels](https://happy1041.github.io/#shirt/four-levels) | The 55,068-triangle Isaac Sim replay, first-fold trials and revised two-fold trajectory are distinct. The [earlier public baseline](https://github.com/happy1041/genesis-ipc-shirt-demo) uses a different mesh and timeline. |
 
+The material viewer has close-ups of [VORAN](https://happy1041.github.io/#lod/detail), [PUMA](https://happy1041.github.io/#lod/detail/puma) and the [lilac puffer](https://happy1041.github.io/#lod/detail/lilac). All three use the archived UV coordinates and the original color, normal, and packed roughness and metalness textures. The lilac mesh retains its capped collar and hem. The studio takes for PUMA and the lilac jacket remain linked from their comparison views.
+
 ## Objects
 
 - [Curved travel bag](https://happy1041.github.io/#zipper) and [straight pouch](https://happy1041.github.io/#zipper/pouch) with three support conditions
@@ -26,7 +28,7 @@ Object turntables contain 36 fixed views each. The experiment films use recorded
 ## Controls and implementation
 
 - Drag the introductory cloth, use the arrow keys to rotate, press Space to pause and R to reset. A static fallback supports all three display modes.
-- In a comparison, drag the divider or switch to **Both**. Pausing and seeking preserves the pairing because both images are encoded in one frame. The bowl replay samples every two physics steps, the sphere every three. The VORAN and handoff players keep every saved sample.
+- In a comparison, drag the divider or switch to **Both**. Pausing and seeking preserves the pairing because both images are encoded in one frame. The bowl replay samples every two physics steps, the sphere every three. The VORAN, PUMA, lilac and handoff players keep every saved sample.
 - Use the thumbnails to change studies. Each view updates the URL. Arrow keys move between projects when the focus is outside a player. Escape restores an enlarged comparison or closes the gallery.
 - Serve the repository as a static site with HTTP byte ranges for seeking. GitHub Pages publishes the root of the main branch. Videos load on demand. There is no build step or tracking service.
 - Edit the bilingual copy in `js/catalog.js`, `js/films.js` and `js/studies.js`. The readers and controls live in `js/site.js`, `js/viewer.js` and `js/tables.js`.
