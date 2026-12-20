@@ -826,13 +826,17 @@ dialog::backdrop {
   object-fit: contain;
   aspect-ratio: 1.5;
 }
-.player[data-clip='shirt'] video,
-.player[data-clip='jaw'] video,
-.player[data-clip='snap'] video {
+.player[data-clip='shirt'] video {
   aspect-ratio: 16/9;
 }
-.player[data-clip='screw'] video {
-  aspect-ratio: 4/3;
+.followup {
+  margin-top: 16px;
+}
+.followup summary {
+  color: var(--blue);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px 0;
 }
 .media-caption {
   color: #60646d;
@@ -1832,19 +1836,6 @@ dialog::backdrop {
 .mode-tabs [data-view-id='pouch'] img {
   object-fit: contain;
   background: #354054;
-}
-.player:is(
-    [data-clip='transfer'],
-    [data-clip='fold-test'],
-    [data-clip='bunny-test'],
-    [data-clip='twin-test'],
-    [data-clip='four-levels']
-  )
-  video {
-  aspect-ratio: 16/9;
-}
-.player[data-clip='zipper'] video {
-  aspect-ratio: 1280/864;
 }
 .media-caption {
   max-width: 56em;

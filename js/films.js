@@ -1,7 +1,6 @@
 // A view selects a player, a thumbnail and the study its measurements belong to.
 const clip = (id, en, cn, caption, study, poster = id) => ({ id, label: [en, cn], caption, study, poster });
 const spin = (id) => clip('spin', '360°', '360°', null, null, id + '-small');
-const records = (id) => clip(id, 'Readout', '数据回放', null, null, id + '-film');
 
 export const films = {
   pd: [
@@ -23,16 +22,6 @@ export const films = {
       [
         'GPU, L3. With zero friction the cloth slips off the bunny. No floor. Steps 0–100 at ¼ speed.',
         'GPU 最细层 L3，零摩擦。方布滑离兔面后继续下落，场景没有地面。截取第 0–100 步，0.25 倍速。',
-      ],
-      'rabbit',
-    ),
-    clip(
-      'bunny-test',
-      'GPU / CPU',
-      '双端对照',
-      [
-        'GPU above, CPU below. From left to right, μ = 0, 0.3 and 1. Each panel shows L3.',
-        '上排 GPU，下排 CPU，每排从左到右依次为 μ = 0、0.3、1。六格均回放 L3。',
       ],
       'rabbit',
     ),
@@ -80,16 +69,6 @@ export const films = {
       'twins',
     ),
     clip(
-      'twin-test',
-      '8 trials',
-      '八组对照',
-      [
-        'Read across for increasing resolution. The top row uses 5 iterations per step, the bottom row 20.',
-        '横向看四种网格由粗到细，上排每步 5 轮迭代，下排 20 轮。八格按物理时间同步。',
-      ],
-      'twins',
-    ),
-    clip(
       'plate',
       'Plate',
       '薄片',
@@ -98,17 +77,6 @@ export const films = {
         '橙色薄片对准布料两列顶点之间的空隙，以 2.4 m/s 上推。共 46 个姿态，0.04 倍速。',
       ],
       'contact',
-    ),
-    clip(
-      'jaw',
-      'Checks',
-      '穿越检查',
-      [
-        'The replay compares contact checks in cross-section. The line below each panel tracks the plate relative to the cloth.',
-        '对照不同的碰撞检查方法。下排剖面显示布料、实际夹片和目标位置的关系。',
-      ],
-      'contact',
-      'jaw-film',
     ),
     clip(
       'ipc',
@@ -120,16 +88,6 @@ export const films = {
       ],
       'handoff',
       'ipc-right',
-    ),
-    clip(
-      'transfer',
-      'Errors',
-      '误差',
-      [
-        'Direct fine IPC on the left. On the right, IPC takes over from NeDO after step 42. This clip shows the cold-start pair.',
-        '左侧全程使用细网格 IPC，右侧在第 42 步后从 NeDO 切换至 IPC。画面来自独立进程冷启动组。',
-      ],
-      'handoff',
     ),
   ],
   lod: [
@@ -199,26 +157,6 @@ export const films = {
       ],
       'first',
     ),
-    clip(
-      'fold-test',
-      'Methods',
-      '三组方法',
-      [
-        'Top row L3, bottom row L6. From left to right, independent NeDO, velocity transfer, then velocity transfer with proxy elasticity.',
-        '上排 L3，下排 L6。从左到右依次为独立 NeDO、父层速度传递、速度传递加代理弹性。',
-      ],
-      'first',
-    ),
-    clip(
-      'four-levels',
-      'Four levels',
-      '四层跟踪',
-      [
-        'The first fold, pull and second fold. Four resolutions from L3 to L6 in reading order, frames 0–1,939.',
-        '从左上至右下依次为 L3 到 L6。第 0–1,939 帧，连续回放首折、回拉和第二折。',
-      ],
-      'prefix',
-    ),
   ],
   zipper: [
     clip('bag', 'Travel bag', '旅行包', [
@@ -236,7 +174,6 @@ export const films = {
       'small',
     ),
     spin('zipper'),
-    records('zipper'),
   ],
   velcro: [clip('velcro', 'Peel', '剥离过程', null, null, 'velcro-film'), spin('velcro')],
   snap: [
@@ -255,7 +192,6 @@ export const films = {
       'garment',
     ),
     spin('snap'),
-    records('snap'),
   ],
   box: [clip('box', 'Lid cycle', '盒盖开合', null, null, 'box-film'), spin('box')],
   screw: [
@@ -264,7 +200,6 @@ export const films = {
       '螺钉旋入后反转。粒子越红，局部塑性体积变化指标 |log Jₚ| 越大。剖切只影响显示。',
     ]),
     spin('screw'),
-    records('screw'),
   ],
 };
 

@@ -1,5 +1,5 @@
 import { attachTrace } from './hem.js?v=6';
-import { films, pairs, materials } from './films.js?v=6';
+import { films, pairs, materials } from './films.js?v=7';
 import { studies } from './studies.js?v=6';
 import { fillTable } from './tables.js?v=2';
 import { splitView, fabricDetail } from './viewer.js?v=6';
@@ -379,7 +379,7 @@ function orbit(el, item) {
 }
 
 const coatMedia = /^(winter-|motion-reel|pendulum[.]|ziptrack[.]|hanger[.]|(?:chest|collar|side|pocket)-detail[.])/;
-const media = (file) => 'media/' + file + (coatMedia.test(file) ? '?v=6' : /^(box|velcro)[.-]/.test(file) ? '?v=2' : '');
+const media = (file) => 'media/' + file + (file.endsWith('.mp4') ? '?v=7' : coatMedia.test(file) ? '?v=6' : /^(box|velcro)[.-]/.test(file) ? '?v=2' : '');
 const ui = { tr, read, number, icon, media, reduced };
 const chapters = [
   [0, 'First fold', '首折'],
@@ -393,7 +393,7 @@ const chapters = [
 function stream(panel, film, caption) {
   const id = film.id,
     src = media(id + '.mp4');
-  const loop = !['shirt', 'snap', 'zipper', 'box', 'screw', 'jaw', 'transfer', 'four-levels'].includes(id);
+  const loop = !['shirt', 'box'].includes(id);
   panel.innerHTML = `<div class="player" data-clip="${id}">
   <video src="${src}" poster="${media(film.poster + '.webp')}" controls playsinline muted preload="metadata" aria-label="${caption}" ${loop ? 'loop' : ''}></video>
   </div><a hidden class="no-film" href="${src}" target="_blank" rel="noopener">${tr('Open video', '直接打开视频')} ${icon('rise')}</a>`;
@@ -549,6 +549,15 @@ function describe(item, film) {
     (links ? `<div class="inline-links">${links}</div>` : '');
   if (item.id === 'lod') notes.insertAdjacentHTML('beforeend', garmentCredit());
   if (key) fillTable($('.data-block', notes), key, read(trial.note), ui);
+  if (key === 'first') {
+    const other = studies.prefix;
+    const followup = document.createElement('details');
+    followup.className = 'followup';
+    followup.innerHTML = `<summary>${tr('Second fold · separate run', '第二折 · 独立试验数据')}</summary>
+      <p class="body-copy">${read(other.text)}</p><div class="data-block"></div>`;
+    $('.data-block', notes).after(followup);
+    fillTable($('.data-block', followup), other.table, read(other.note), ui);
+  }
 }
 
 function graph(item) {
@@ -674,7 +683,20 @@ function show(item, view) {
   dispose = display($('.visual', modal), item, selected.id);
   modal.scrollTop = 0;
 }
+const previousViews = new Map([
+  ['#pd/bunny-test', '#pd/bunny'],
+  ['#nedo/twin-test', '#nedo/twin'],
+  ['#nedo/jaw', '#nedo/plate'],
+  ['#nedo/transfer', '#nedo/ipc'],
+  ['#shirt/fold-test', '#shirt/hem'],
+  ['#shirt/four-levels', '#shirt/hem'],
+  ['#zipper/zipper', '#zipper'],
+  ['#snap/snap', '#snap'],
+  ['#screw/screw', '#screw'],
+]);
 function route() {
+  const current = previousViews.get(location.hash);
+  if (current) history.replaceState(history.state, '', current);
   const [id, view] = location.hash.slice(1).split('/');
   const it = data.find((x) => x.id === id);
   if (id === 'lod' && view && !films.lod.some((f) => f.id === view))
